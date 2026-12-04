@@ -7,14 +7,14 @@ import dev.jcm.arbor.menu.MenuSlot;
 import dev.jcm.arbor.menu.handlers.PlayerInventoryHandler;
 import dev.jcm.arbor.theme.Theme;
 import dev.jcm.arbor.utils.SimpleVec2i;
-import dev.jcm.arbor.utils.Variable;
+import dev.jcm.arbor.utils.ReadOnlyVariable;
 
 public class PlayerInventory implements PrimitiveUIComponent {
 
     private static final SimpleVec2i SIZE = new SimpleVec2i(162, 76); // 4 rows with 1 hotbar
-    private final Variable<Boolean> enabled;
+    private final ReadOnlyVariable<Boolean> enabled;
 
-    public PlayerInventory(Variable<Boolean> enabled) {
+    public PlayerInventory(ReadOnlyVariable<Boolean> enabled) {
         this.enabled = enabled;
     }
 

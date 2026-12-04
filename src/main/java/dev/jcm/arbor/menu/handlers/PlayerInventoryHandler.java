@@ -1,7 +1,7 @@
 package dev.jcm.arbor.menu.handlers;
 
 import dev.jcm.arbor.menu.ArborContainerMenu;
-import dev.jcm.arbor.utils.Variable;
+import dev.jcm.arbor.utils.ReadOnlyVariable;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -11,9 +11,9 @@ import org.jetbrains.annotations.NotNull;
 
 public class PlayerInventoryHandler implements ISlotHandler {
 
-    private final Variable<Boolean> enabled;
+    private final ReadOnlyVariable<Boolean> enabled;
 
-    public PlayerInventoryHandler(Variable<Boolean> enabled) {
+    public PlayerInventoryHandler(ReadOnlyVariable<Boolean> enabled) {
         this.enabled = enabled;
     }
 
@@ -36,9 +36,9 @@ public class PlayerInventoryHandler implements ISlotHandler {
 
     private static class DisablableSlot extends Slot {
 
-        private final Variable<Boolean> enabled;
+        private final ReadOnlyVariable<Boolean> enabled;
 
-        public DisablableSlot(Container container, int slot, int x, int y, Variable<Boolean> enabled) {
+        public DisablableSlot(Container container, int slot, int x, int y, ReadOnlyVariable<Boolean> enabled) {
             super(container, slot, x, y);
             this.enabled = enabled;
         }

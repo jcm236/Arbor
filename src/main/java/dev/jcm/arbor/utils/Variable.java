@@ -2,61 +2,49 @@ package dev.jcm.arbor.utils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import java.util.function.Consumer;
-import java.util.function.Function;
 
-public class Variable<T> {
+public class Variable<T> implements ReadOnlyVariable<T> {
 
-    private final List<Consumer<T>> listeners;
+    private final List<Consumer<? super T>> listeners = new ArrayList<>();
     private T value;
-    private boolean changedSince;
+    private boolean changed;
 
     public Variable(T initial) {
         this.value = initial;
-        listeners = new ArrayList<>();
-        changedSince = false;
     }
 
+    @Override
     public T getValue() {
-        changedSince = false;
         return value;
     }
 
     public void setValue(T value) {
-        if (this.value == null && value == null) {
-            return;
-        }
-
-        if (this.value != null) {
-            if (this.value == value) return;
-            if (this.value.equals(value)) return;
-        }
-
+        if (Objects.equals(this.value, value)) return;
         this.value = value;
-        changedSince = true;
-
-        for (Consumer<T> listener : listeners) {
+        changed = true;
+        for (Consumer<? super T> listener : List.copyOf(listeners)) {
             listener.accept(value);
         }
     }
 
-    public void removeListener(Consumer<T> listener) {
-        listeners.remove(listener);
+    /**
+     * True once each change. Use this if you poll continuously.
+     */
+    public boolean consumeChange() {
+        boolean result = changed;
+        changed = false;
+        return result;
     }
 
-    public boolean hasChangedSinceLastGet() {
-        return changedSince;
-    }
-
-    public Variable<T> map(Function<T, T> mapper) {
-        Variable<T> variable = new Variable<>(mapper.apply(value));
-
-        this.addListener(v -> variable.setValue(mapper.apply(v)));
-
-        return variable;
-    }
-
-    public void addListener(Consumer<T> listener) {
+    @Override
+    public Runnable addListener(Consumer<? super T> listener) {
         listeners.add(listener);
+        return () -> listeners.remove(listener);
+    }
+
+    public void removeListener(Consumer<? super T> listener) {
+        listeners.remove(listener);
     }
 }

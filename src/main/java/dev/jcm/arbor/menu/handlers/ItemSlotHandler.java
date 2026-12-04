@@ -1,7 +1,7 @@
 package dev.jcm.arbor.menu.handlers;
 
 import dev.jcm.arbor.menu.ArborContainerMenu;
-import dev.jcm.arbor.utils.Variable;
+import dev.jcm.arbor.utils.ReadOnlyVariable;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -13,17 +13,17 @@ public class ItemSlotHandler implements ISlotHandler {
 
     private final IItemHandler inventory;
     private final int index;
-    private final Variable<Boolean> enabled;
+    private final ReadOnlyVariable<Boolean> enabled;
     private final ArborContainerMenu.SlotGroup group;
 
-    public ItemSlotHandler(IItemHandler inventory, int index, Variable<Boolean> enabled, ArborContainerMenu.SlotGroup group) {
+    public ItemSlotHandler(IItemHandler inventory, int index, ReadOnlyVariable<Boolean> enabled, ArborContainerMenu.SlotGroup group) {
         this.inventory = inventory;
         this.index = index;
         this.enabled = enabled;
         this.group = group;
     }
 
-    public ItemSlotHandler(IItemHandler inventory, int index, Variable<Boolean> enabled) {
+    public ItemSlotHandler(IItemHandler inventory, int index, ReadOnlyVariable<Boolean> enabled) {
         this(inventory, index, enabled, ArborContainerMenu.SlotGroup.CONTAINER);
     }
 
@@ -33,9 +33,9 @@ public class ItemSlotHandler implements ISlotHandler {
     }
 
     private static class DisablableSlot extends SlotItemHandler {
-        private final Variable<Boolean> enabled;
+        private final ReadOnlyVariable<Boolean> enabled;
 
-        public DisablableSlot(IItemHandler itemHandler, int index, int xPosition, int yPosition, Variable<Boolean> enabled) {
+        public DisablableSlot(IItemHandler itemHandler, int index, int xPosition, int yPosition, ReadOnlyVariable<Boolean> enabled) {
             super(itemHandler, index, xPosition, yPosition);
             this.enabled = enabled;
         }

@@ -8,9 +8,9 @@ import org.joml.Matrix4f;
 
 public class AnimatedClientTooltip implements ClientTooltipComponent {
 
-    private final Variable<Component> text;
+    private final ReadOnlyVariable<Component> text;
 
-    public AnimatedClientTooltip(Variable<Component> text) {
+    public AnimatedClientTooltip(ReadOnlyVariable<Component> text) {
         this.text = text;
     }
 

@@ -6,7 +6,7 @@ import dev.jcm.arbor.components.base.UIComponent;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.theme.Theme;
 import dev.jcm.arbor.utils.SimpleVec2i;
-import dev.jcm.arbor.utils.Variable;
+import dev.jcm.arbor.utils.ReadOnlyVariable;
 import net.minecraft.resources.ResourceLocation;
 
 public class AnimatedTexture implements PrimitiveUIComponent {
@@ -14,11 +14,11 @@ public class AnimatedTexture implements PrimitiveUIComponent {
     private final ResourceLocation textureLocation;
     private final SimpleVec2i textureSize;
     private final SimpleVec2i size;
-    private final Variable<SimpleVec2i> uvSize;
-    private final Variable<SimpleVec2i> uvPos;
+    private final ReadOnlyVariable<SimpleVec2i> uvSize;
+    private final ReadOnlyVariable<SimpleVec2i> uvPos;
     private final boolean stretchToSize;
 
-    public AnimatedTexture(ResourceLocation textureLocation, SimpleVec2i textureSize, SimpleVec2i size, Variable<SimpleVec2i> uvSize, Variable<SimpleVec2i> uvPos, boolean stretchToSize) {
+    public AnimatedTexture(ResourceLocation textureLocation, SimpleVec2i textureSize, SimpleVec2i size, ReadOnlyVariable<SimpleVec2i> uvSize, ReadOnlyVariable<SimpleVec2i> uvPos, boolean stretchToSize) {
         this.textureLocation = textureLocation;
         this.textureSize = textureSize;
         this.size = size;
@@ -57,13 +57,13 @@ public class AnimatedTexture implements PrimitiveUIComponent {
     public static final class Builder implements UIComponent {
 
         private final ResourceLocation textureLocation;
-        private final Variable<SimpleVec2i> uvSize;
-        private final Variable<SimpleVec2i> uvPos;
+        private final ReadOnlyVariable<SimpleVec2i> uvSize;
+        private final ReadOnlyVariable<SimpleVec2i> uvPos;
         private final SimpleVec2i size;
         private SimpleVec2i textureSize;
         private boolean stretchToSize;
 
-        public Builder(ResourceLocation textureLocation, SimpleVec2i size, Variable<SimpleVec2i> uvSize, Variable<SimpleVec2i> uvPos) {
+        public Builder(ResourceLocation textureLocation, SimpleVec2i size, ReadOnlyVariable<SimpleVec2i> uvSize, ReadOnlyVariable<SimpleVec2i> uvPos) {
             this.textureLocation = textureLocation;
             this.uvSize = uvSize;
             this.uvPos = uvPos;
