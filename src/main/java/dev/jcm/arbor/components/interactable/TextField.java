@@ -19,9 +19,16 @@ public final class TextField implements UIComponent {
     private final Consumer<String> onChange;
     private final Predicate<String> validator;
     private final BiFunction<String, Integer, FormattedCharSequence> formatter;
+    private final String value;
+    private final int maxLength;
 
-    public TextField(Component message, Consumer<String> onChange, Predicate<String> validator, Component hintText,
-                     BiFunction<String, Integer, FormattedCharSequence> formatter) {
+    public TextField(Component message, Consumer<String> onChange, Predicate<String> validator, Component hintText, BiFunction<String, Integer, FormattedCharSequence> formatter) {
+        this(message, onChange, validator, hintText, formatter, "", 32);
+    }
+
+    public TextField(Component message, Consumer<String> onChange, Predicate<String> validator, Component hintText, BiFunction<String, Integer, FormattedCharSequence> formatter, String value, int maxLength) {
+        this.value = value == null ? "" : value;
+        this.maxLength = maxLength;
         this.message = message;
         this.onChange = onChange;
         this.validator = validator;
@@ -31,25 +38,27 @@ public final class TextField implements UIComponent {
 
     @Override
     public UIComponent build(Layout layout, Theme theme) {
-        return new WidgetWrapper(new TextFieldWidget(message, hintText, onChange, validator, formatter));
+        return new WidgetWrapper(new TextFieldWidget(message, hintText, onChange, validator, formatter, value, maxLength));
     }
 
     private static final class TextFieldWidget extends net.minecraft.client.gui.components.EditBox {
-        public TextFieldWidget(Component message, Component hintText, Consumer<String> onChange, Predicate<String> validator, BiFunction<String, Integer, FormattedCharSequence> formatter) {
+        public TextFieldWidget(Component message, Component hintText, Consumer<String> onChange, Predicate<String> validator, BiFunction<String, Integer, FormattedCharSequence> formatter, String value, int maxLength) {
             super(Minecraft.getInstance().font, 0, 0, 0, 0, message);
-            if (validator != null) setFilter(validator);
-            if (hintText != null) setSuggestion(hintText.getString());
-            if (formatter != null) setFormatter(formatter);
+            this.setMaxLength(maxLength);
+            this.setValue(value);
+            if (validator != null) this.setFilter(validator);
+            if (hintText != null && value.isEmpty()) this.setSuggestion(hintText.getString());
+            if (formatter != null) this.setFormatter(formatter);
 
-            setResponder(text -> {
+            this.setResponder(text -> {
                 if (onChange != null) {
                     onChange.accept(text);
                 }
 
                 if (!text.isEmpty()) {
-                    setSuggestion("");
+                    this.setSuggestion("");
                 } else {
-                    if (hintText != null) setSuggestion(hintText.getString());
+                    if (hintText != null) this.setSuggestion(hintText.getString());
                 }
             });
         }
@@ -61,8 +70,20 @@ public final class TextField implements UIComponent {
         private Consumer<String> onChange;
         private Predicate<String> validator;
         private BiFunction<String, Integer, FormattedCharSequence> formatter;
+        private String value = "";
+        private int maxLength = 32;
 
         public Builder() {
+        }
+
+        public Builder withValue(String value) {
+            this.value = value;
+            return this;
+        }
+
+        public Builder withMaxLength(int maxLength) {
+            this.maxLength = maxLength;
+            return this;
         }
 
         public Builder withMessage(Component message) {
@@ -96,7 +117,7 @@ public final class TextField implements UIComponent {
         }
 
         public TextField build() {
-            return new TextField(message == null ? Component.empty() : message, onChange, validator, hintText, formatter);
+            return new TextField(message == null ? Component.empty() : message, onChange, validator, hintText, formatter, value, maxLength);
         }
     }
 }

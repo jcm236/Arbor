@@ -1,7 +1,5 @@
 package dev.jcm.arbor.components.utils;
 
-import com.mojang.blaze3d.platform.Window;
-import com.mojang.blaze3d.systems.RenderSystem;
 import dev.jcm.arbor.build.BuildContext;
 import dev.jcm.arbor.build.UIBuilder;
 import dev.jcm.arbor.components.base.PrimitiveUIComponent;
@@ -10,8 +8,10 @@ import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.theme.Theme;
 import dev.jcm.arbor.utils.SimpleVec2i;
 import dev.jcm.arbor.utils.Size;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Renderable;
+import net.minecraft.client.gui.components.events.AbstractContainerEventHandler;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -32,30 +32,54 @@ public final class Clip implements PrimitiveUIComponent {
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
 
         List<Renderable> childrenRenderables = new ArrayList<>();
-        BuildContext innerContext = new BuildContext(childrenRenderables, context.tooltips(), context.dynamicUIComponents(), context.eventListeners(), context.slots());
+        List<GuiEventListener> childListeners = new ArrayList<>();
+        List<Renderable> childrenTooltips = new ArrayList<>();
+
+        BuildContext innerContext = new BuildContext(childrenRenderables, childrenTooltips, context.dynamicUIComponents(), childListeners, context.slots());
         SimpleVec2i childSize = UIBuilder.build(layout, theme, child, innerContext);
 
-        Window window = Minecraft.getInstance().getWindow();
-
         SimpleVec2i scaledClipSize = size.get(childSize);
-        SimpleVec2i scaledPosition = layout.getPosition(childSize);
-        scaledPosition = scaledPosition.addNew(offset);
+        SimpleVec2i scaledPosition = layout.getPosition(childSize).addNew(offset);
 
-        double guiScale = window.getGuiScale();
+        context.eventListeners().add(new AbstractContainerEventHandler() {
+            @Override
+            public @NotNull List<? extends GuiEventListener> children() {
+                return childListeners;
+            }
 
-        int glX = (int) (scaledPosition.x() * guiScale);
-        int glY = (int) ((window.getGuiScaledHeight() - (scaledPosition.y() + scaledClipSize.y())) * guiScale);
-        int glWidth = (int) (scaledClipSize.x() * guiScale);
-        int glHeight = (int) (scaledClipSize.y() * guiScale);
+            @Override
+            public boolean mouseClicked(double x, double y, int button) {
+                return inside(x, y) && super.mouseClicked(x, y, button);
+            }
+
+            @Override
+            public boolean mouseScrolled(double x, double y, double delta) {
+                return inside(x, y) && super.mouseScrolled(x, y, delta);
+            }
+
+            @Override
+            public boolean isMouseOver(double x, double y) {
+                return inside(x, y);
+            }
+
+            private boolean inside(double x, double y) {
+                return SimpleVec2i.within((int) x, (int) y, scaledPosition, scaledClipSize);
+            }
+        });
 
         context.renderables().add((graphics, pMouseX, pMouseY, pPartialTicks) -> {
-            RenderSystem.enableScissor(glX, glY, glWidth, glHeight);
+            graphics.enableScissor(scaledPosition.x(), scaledPosition.y(), scaledPosition.x() + scaledClipSize.x(), scaledPosition.y() + scaledClipSize.y());
 
             for (Renderable renderable : childrenRenderables) {
                 renderable.render(graphics, pMouseX, pMouseY, pPartialTicks);
             }
+            if (SimpleVec2i.within(pMouseX, pMouseY, scaledPosition, scaledClipSize)) {
+                for (Renderable renderable : childrenTooltips) {
+                    renderable.render(graphics, pMouseX, pMouseY, pPartialTicks);
+                }
+            }
 
-            RenderSystem.disableScissor();
+            graphics.disableScissor();
         });
 
         return childSize;

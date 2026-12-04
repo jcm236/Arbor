@@ -52,7 +52,7 @@ public abstract class UIMenu {
     }
 
     public ItemStack quickMoveStack(ArborContainerMenu menu, Player player, int index) {
-        return ItemStack.EMPTY;
+        return menu.quickMoveStack(player, index);
     }
 
     public boolean stillValid(ArborContainerMenu menu, Player player) {

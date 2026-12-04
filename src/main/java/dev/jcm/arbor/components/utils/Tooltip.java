@@ -39,8 +39,8 @@ public final class Tooltip implements PrimitiveUIComponent {
         Minecraft minecraft = Minecraft.getInstance();
         Font fontRenderer = minecraft.font;
         Window window = minecraft.getWindow();
-        int screenWidth = window.getScreenWidth();
-        int screenHeight = window.getScreenHeight();
+        int screenWidth = window.getGuiScaledWidth();
+        int screenHeight = window.getGuiScaledHeight();
 
         SimpleVec2i size = UIBuilder.build(layout, theme, child, context);
         SimpleVec2i position = layout.getPosition(size);
