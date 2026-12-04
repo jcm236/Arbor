@@ -11,11 +11,10 @@ import dev.jcm.arbor.components.utils.Clip;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.layout.LayoutSetting;
 import dev.jcm.arbor.theme.Theme;
-import dev.jcm.arbor.utils.FlexSizeBehaviour;
+import dev.jcm.arbor.utils.ScrollTranslation;
 import dev.jcm.arbor.utils.SimpleVec2i;
-import dev.jcm.arbor.utils.Transformation;
 import net.minecraft.client.gui.components.events.GuiEventListener;
-import org.joml.Vector3f;
+import net.minecraft.util.Mth;
 
 import java.util.Arrays;
 import java.util.List;
@@ -28,7 +27,7 @@ public final class ListView extends DynamicUIComponent implements PrimitiveUICom
     private final LayoutSetting childrenAlignment;
     private final int spacing;
 
-    private int scrollOffset;
+    private final ScrollTranslation scroll = new ScrollTranslation();
     private int maxScroll;
 
     private SimpleVec2i size;
@@ -40,7 +39,6 @@ public final class ListView extends DynamicUIComponent implements PrimitiveUICom
         this.children = children;
         this.childrenAlignment = childrenAlignment;
         this.spacing = spacing;
-        scrollOffset = 0;
     }
 
     @Override
@@ -48,36 +46,27 @@ public final class ListView extends DynamicUIComponent implements PrimitiveUICom
         size = layout.getSize();
         position = layout.getPosition(size);
 
-        Column.Builder column = new Column.Builder()
-                .withSpacing(spacing)
-                .withAlignment(childrenAlignment);
+        int scrollbarWidth = 6;
+        Layout inner = new Layout(size.x() - scrollbarWidth, size.y(), position.x(), position.y());
+        Column.Builder column = new Column.Builder().withSpacing(spacing).withAlignment(childrenAlignment);
+        int contentHeight = UIBuilder.measure(inner, theme, column.build(children)).y();
+        maxScroll = Math.max(0, contentHeight - size.y());
+        scroll.setOffset(Math.max(-maxScroll, scroll.getOffset()));
 
-        // TODO is there a way to avoid building it again?
-        SimpleVec2i childrenSize = UIBuilder.build(layout.copy(), theme, column.build(children), new BuildContext());
-        maxScroll = childrenSize.y() - size.y() + 1; // 1 for padding
-
-        return UIBuilder.build(
-                layout,
-                theme,
-                new Clip.Builder().build(new Transform(column.withSizeBehaviour(FlexSizeBehaviour.MAX).build(children), Transformation.translate(new Vector3f(0, scrollOffset, 0)))),
-                context
-        );
+        UIBuilder.build(inner, theme, new Clip.Builder().build(new Transform(column.build(children), scroll)), context);
+        if (maxScroll > 0) {
+            context.renderables().add((g, mx, my, pt) -> {
+                int thumb = Math.max(10, size.y() * size.y() / contentHeight);
+                int thumbY = position.y() + (-scroll.getOffset()) * (size.y() - thumb) / maxScroll;
+                theme.drawScrollbar(g, position.x() + size.x() - scrollbarWidth, thumbY, scrollbarWidth, thumb, pt, mx, my);
+            });
+        }
+        return size;
     }
 
     @Override
     public boolean mouseScrolled(double pMouseX, double pMouseY, double pScroll) {
-        if (scrollOffset >= maxScroll && pScroll < 0) {
-            return GuiEventListener.super.mouseScrolled(pMouseX, pMouseY, pScroll);
-        }
-
-        if (scrollOffset >= 0 && pScroll > 0) {
-            return GuiEventListener.super.mouseScrolled(pMouseX, pMouseY, pScroll);
-        }
-
-        scrollOffset += pScroll > 0 ? scrollSensitivity : -scrollSensitivity;
-        scrollOffset = clamp(scrollOffset, -maxScroll, 0);
-        rebuild();
-
+        scroll.setOffset(Mth.clamp(scroll.getOffset() + (pScroll > 0 ? 8 : -8), -maxScroll, 0));
         return true;
     }
 
@@ -131,5 +120,8 @@ public final class ListView extends DynamicUIComponent implements PrimitiveUICom
         return focus;
     }
 
-
+    @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        return layout.getSize();
+    }
 }

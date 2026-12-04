@@ -1,5 +1,6 @@
 package dev.jcm.arbortest.tests;
 
+import dev.jcm.arbor.Arbor;
 import dev.jcm.arbor.components.base.UIComponent;
 import dev.jcm.arbor.components.interactable.Button;
 import dev.jcm.arbor.components.layout.Center;
@@ -19,7 +20,7 @@ public class TestTransform implements UIComponent {
                 new Transform(
                         new Sized(Size.staticSize(20, 20),
                                 new Button.Builder()
-                                        .withOnPress((btn) -> System.out.println("Ho"))
+                                        .withOnPress((btn) -> Arbor.LOGGER.info("Ho"))
                                         .build(new Text.Builder("Halo"))),
                         Transformation.translate(new Vector3f(0, 30, 1))
                 ));

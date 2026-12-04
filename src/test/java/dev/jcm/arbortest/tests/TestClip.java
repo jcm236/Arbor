@@ -1,5 +1,6 @@
 package dev.jcm.arbortest.tests;
 
+import dev.jcm.arbor.Arbor;
 import dev.jcm.arbor.components.base.UIComponent;
 import dev.jcm.arbor.components.interactable.Button;
 import dev.jcm.arbor.components.layout.Center;
@@ -17,7 +18,7 @@ public class TestClip implements UIComponent {
         return new Center(
                 new Clip(
                         new Center(new Sized(Size.staticSize(200, 20), new Button.Builder()
-                                .withOnPress(btn -> System.out.println("HALLO"))
+                                .withOnPress(btn -> Arbor.LOGGER.info("HALLO"))
                                 .build(new Text.Builder("HelloAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")))),
                         new SimpleVec2i(0, 0),
                         Size.percentage(0.65f, 1f)));

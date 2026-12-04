@@ -37,6 +37,8 @@ public class MinecraftTheme implements Theme {
 
     @Override
     public void drawScrollbar(GuiGraphics graphics, int x, int y, int width, int height, float partialTicks, int mouseX, int mouseY) {
+        graphics.fill(x, y, x + width, y + height, 0xFF8B8B8B);
+        graphics.fill(x, y, x + width - 1, y + height - 1, 0xFFC6C6C6);
     }
 
     @Override
