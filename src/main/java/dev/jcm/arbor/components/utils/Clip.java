@@ -68,12 +68,17 @@ public final class Clip implements PrimitiveUIComponent {
         });
 
         context.renderables().add((graphics, pMouseX, pMouseY, pPartialTicks) -> {
-            graphics.enableScissor(scaledPosition.x(), scaledPosition.y(), scaledPosition.x() + scaledClipSize.x(), scaledPosition.y() + scaledClipSize.y());
+            boolean mouseInside = SimpleVec2i.within(pMouseX, pMouseY, scaledPosition, scaledClipSize);
+            int mx = mouseInside ? pMouseX : -1000000;
+            int my = mouseInside ? pMouseY : -1000000;
+
+            graphics.enableScissor(scaledPosition.x(), scaledPosition.y(),
+                    scaledPosition.x() + scaledClipSize.x(), scaledPosition.y() + scaledClipSize.y());
 
             for (Renderable renderable : childrenRenderables) {
-                renderable.render(graphics, pMouseX, pMouseY, pPartialTicks);
+                renderable.render(graphics, mx, my, pPartialTicks);
             }
-            if (SimpleVec2i.within(pMouseX, pMouseY, scaledPosition, scaledClipSize)) {
+            if (mouseInside) {
                 for (Renderable renderable : childrenTooltips) {
                     renderable.render(graphics, pMouseX, pMouseY, pPartialTicks);
                 }

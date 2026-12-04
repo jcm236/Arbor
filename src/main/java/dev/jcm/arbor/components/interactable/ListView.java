@@ -11,6 +11,7 @@ import dev.jcm.arbor.components.utils.Clip;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.layout.LayoutSetting;
 import dev.jcm.arbor.theme.Theme;
+import dev.jcm.arbor.utils.FlexSizeBehaviour;
 import dev.jcm.arbor.utils.ScrollTranslation;
 import dev.jcm.arbor.utils.SimpleVec2i;
 import net.minecraft.client.gui.components.events.GuiEventListener;
@@ -53,7 +54,7 @@ public final class ListView extends DynamicUIComponent implements PrimitiveUICom
         maxScroll = Math.max(0, contentHeight - size.y());
         scroll.setOffset(Math.max(-maxScroll, scroll.getOffset()));
 
-        UIBuilder.build(inner, theme, new Clip.Builder().build(new Transform(column.build(children), scroll)), context);
+        UIBuilder.build(inner, theme, new Clip.Builder().build(new Transform(column.withSizeBehaviour(FlexSizeBehaviour.MAX).build(children), scroll)), context);
         if (maxScroll > 0) {
             context.renderables().add((g, mx, my, pt) -> {
                 int thumb = Math.max(10, size.y() * size.y() / contentHeight);
