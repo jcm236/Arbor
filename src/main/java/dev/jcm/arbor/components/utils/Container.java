@@ -57,7 +57,7 @@ public final class Container implements PrimitiveUIComponent {
         return UIBuilder.measure(layout, theme, child);
     }
 
-    public static final class Builder implements UIComponent {
+    public static final class Builder {
         private UIComponent child;
         private boolean drawBackground = true;
         private FlexSizeBehaviour sizeBehaviour;
@@ -78,11 +78,6 @@ public final class Container implements PrimitiveUIComponent {
         public Builder withSizeBehaviour(FlexSizeBehaviour sizeBehaviour) {
             this.sizeBehaviour = sizeBehaviour;
             return this;
-        }
-
-        @Override
-        public UIComponent build(Layout layout, Theme theme) {
-            return build();
         }
 
         public Container build() {

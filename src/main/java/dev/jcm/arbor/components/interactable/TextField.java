@@ -64,7 +64,7 @@ public final class TextField implements UIComponent {
         }
     }
 
-    public static final class Builder implements UIComponent {
+    public static final class Builder {
         private Component message;
         private Component hintText;
         private Consumer<String> onChange;
@@ -109,11 +109,6 @@ public final class TextField implements UIComponent {
         public Builder withFormatter(BiFunction<String, Integer, FormattedCharSequence> formatter) {
             this.formatter = formatter;
             return this;
-        }
-
-        @Override
-        public UIComponent build(Layout layout, Theme theme) {
-            return build();
         }
 
         public TextField build() {

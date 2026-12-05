@@ -93,7 +93,7 @@ public final class Slider implements UIComponent {
         }
     }
 
-    public static final class Builder implements UIComponent {
+    public static final class Builder {
         private Component prefix;
         private Component suffix;
         private float stepSize = 0.1f;
@@ -156,11 +156,6 @@ public final class Slider implements UIComponent {
         public Builder withOnValueChanged(Consumer<Double> onValueChanged) {
             this.onValueChanged = onValueChanged;
             return this;
-        }
-
-        @Override
-        public UIComponent build(Layout layout, Theme theme) {
-            return build();
         }
 
         public Slider build() {

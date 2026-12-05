@@ -54,7 +54,7 @@ public class AnimatedTexture implements PrimitiveUIComponent {
         return size;
     }
 
-    public static final class Builder implements UIComponent {
+    public static final class Builder {
 
         private final ResourceLocation textureLocation;
         private final ReadOnlyVariable<SimpleVec2i> uvSize;
@@ -78,11 +78,6 @@ public class AnimatedTexture implements PrimitiveUIComponent {
         public Builder shouldStretchToSize(boolean shouldStretchToSize) {
             this.stretchToSize = shouldStretchToSize;
             return this;
-        }
-
-        @Override
-        public UIComponent build(Layout layout, Theme theme) {
-            return build();
         }
 
         public UIComponent build() {

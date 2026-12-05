@@ -3,7 +3,6 @@ package dev.jcm.arbor.components.utils;
 import dev.jcm.arbor.build.BuildContext;
 import dev.jcm.arbor.build.UIBuilder;
 import dev.jcm.arbor.components.base.PrimitiveUIComponent;
-import dev.jcm.arbor.components.base.UIComponent;
 import dev.jcm.arbor.components.render.Render;
 import dev.jcm.arbor.layout.Axis;
 import dev.jcm.arbor.layout.Layout;
@@ -95,7 +94,7 @@ public final class Text implements PrimitiveUIComponent, RenderProvider {
         ELLIPSIS
     }
 
-    public static final class Builder implements UIComponent {
+    public static final class Builder {
         private final Component text;
         private Color color;
         private OverflowBehaviour overflowBehaviour;
@@ -117,11 +116,6 @@ public final class Text implements PrimitiveUIComponent, RenderProvider {
         public Builder withOverflowBehaviour(OverflowBehaviour overflowBehaviour) {
             this.overflowBehaviour = overflowBehaviour;
             return this;
-        }
-
-        @Override
-        public UIComponent build(Layout layout, Theme theme) {
-            return build();
         }
 
         public Text build() {

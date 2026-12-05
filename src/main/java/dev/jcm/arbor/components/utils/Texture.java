@@ -2,7 +2,6 @@ package dev.jcm.arbor.components.utils;
 
 import dev.jcm.arbor.build.BuildContext;
 import dev.jcm.arbor.components.base.PrimitiveUIComponent;
-import dev.jcm.arbor.components.base.UIComponent;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.theme.Theme;
 import dev.jcm.arbor.utils.SimpleVec2i;
@@ -41,7 +40,7 @@ public final class Texture implements PrimitiveUIComponent {
         return size;
     }
 
-    public static final class Builder implements UIComponent {
+    public static final class Builder {
 
         private final ResourceLocation textureLocation;
         private SimpleVec2i textureSize;
@@ -71,11 +70,6 @@ public final class Texture implements PrimitiveUIComponent {
         public Builder withSize(SimpleVec2i size) {
             this.size = size;
             return this;
-        }
-
-        @Override
-        public UIComponent build(Layout layout, Theme theme) {
-            return build();
         }
 
         public Texture build() {
