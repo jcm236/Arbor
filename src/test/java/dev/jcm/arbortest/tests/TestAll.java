@@ -57,7 +57,7 @@ public class TestAll implements UIComponent {
                     Size.staticSize(200, 20),
                     new Button.Builder()
                             .withOnPress((button) -> Minecraft.getInstance().setScreen(new ScreenUIRenderer(new TestScreen(screen), true)))
-                            .build(new Center(new Text.Builder(screen.getClass().getSimpleName())))
+                            .build(new Center(new Text.Builder(screen.getClass().getSimpleName()).build()))
             );
         }
     }
@@ -76,7 +76,7 @@ public class TestAll implements UIComponent {
                                     Size.staticSize(60, 20),
                                     new Button.Builder()
                                             .withOnPress((button) -> Minecraft.getInstance().setScreen(new ScreenUIRenderer(new TestAll(), true)))
-                                            .build(new Center(new Text.Builder("Back"))))
+                                            .build(new Center(new Text.Builder("Back").build())))
                             )
             );
         }

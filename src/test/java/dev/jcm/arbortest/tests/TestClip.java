@@ -19,7 +19,7 @@ public class TestClip implements UIComponent {
                 new Clip(
                         new Center(new Sized(Size.staticSize(200, 20), new Button.Builder()
                                 .withOnPress(btn -> Arbor.LOGGER.info("HALLO"))
-                                .build(new Text.Builder("HelloAAAAAAAAAAAAAAAAAAAAAAAAAAAAA")))),
+                                .build(new Text.Builder("HelloAAAAAAAAAAAAAAAAAAAAAAAAAAAAA").build()))),
                         new SimpleVec2i(0, 0),
                         Size.percentage(0.65f, 1f)));
     }

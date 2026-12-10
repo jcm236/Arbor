@@ -16,6 +16,6 @@ public class TestInventoryVisual implements UIComponent {
     public UIComponent build(Layout layout, Theme theme) {
         return new Center(new Container.Builder()
                 .withSizeBehaviour(FlexSizeBehaviour.MIN)
-                .withChild(new Padding(new Pad.Builder().all(10).build(), new PlayerInventory(new Variable<>(true)))));
+                .withChild(new Padding(new Pad.Builder().all(10).build(), new PlayerInventory(new Variable<>(true)))).build());
     }
 }

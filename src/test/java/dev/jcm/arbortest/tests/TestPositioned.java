@@ -12,7 +12,7 @@ public class TestPositioned implements UIComponent {
     public UIComponent build(Layout layout, Theme theme) {
         return new Positioned(
                 new SimpleVec2i(100, 20),
-                new Text.Builder("Positioned")
+                new Text.Builder("Positioned").build()
         );
     }
 }

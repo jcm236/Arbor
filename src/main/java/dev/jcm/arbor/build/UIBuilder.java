@@ -3,6 +3,7 @@ package dev.jcm.arbor.build;
 import dev.jcm.arbor.components.base.DynamicUIComponent;
 import dev.jcm.arbor.components.base.PrimitiveUIComponent;
 import dev.jcm.arbor.components.base.UIComponent;
+import dev.jcm.arbor.debug.LayoutDebug;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.theme.Theme;
 import dev.jcm.arbor.utils.SimpleVec2i;
@@ -32,7 +33,9 @@ public class UIBuilder {
         }
 
         if (uiComponent instanceof PrimitiveUIComponent primitiveUIComponent) {
-            size = size.addNew(primitiveUIComponent.build(layout, theme, context));
+            SimpleVec2i built = primitiveUIComponent.build(layout, theme, context);
+            if (LayoutDebug.enabled) LayoutDebug.outline(context, layout, built, uiComponent);
+            size = size.addNew(built);
         }
 
         UIComponent next = uiComponent.build(layout, theme);

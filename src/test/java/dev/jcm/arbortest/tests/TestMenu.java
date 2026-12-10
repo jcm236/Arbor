@@ -21,7 +21,7 @@ public class TestMenu extends UIMenu {
     @Override
     public UIComponent build(Layout layout, Theme theme, ArborContainerMenu menu) {
         return new Container.Builder().withChild(
-                new Padding(new Pad.Builder().all(7).build(), new PlayerInventory(new Variable<>(true))));
+                new Padding(new Pad.Builder().all(7).build(), new PlayerInventory(new Variable<>(true)))).build();
     }
 
     @Override

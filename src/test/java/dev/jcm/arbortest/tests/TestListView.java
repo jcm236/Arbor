@@ -24,26 +24,26 @@ public class TestListView implements UIComponent {
                                         new ListView.Builder()
                                                 .withAlignment(LayoutSetting.START)
                                                 .build(
-                                                        new Text.Builder("Hello"),
-                                                        new Text.Builder("Hello Again"),
-                                                        new Text.Builder("Hello Again"),
-                                                        new Text.Builder("Hello Again"),
-                                                        new Text.Builder("Hello Again"),
-                                                        new Text.Builder("Hello Again"),
-                                                        new Text.Builder("Hello Again"),
-                                                        new Text.Builder("Hello Again"),
-                                                        new Text.Builder("Hello Again"),
-                                                        new Text.Builder("Hello Again"),
-                                                        new Text.Builder("Hello Again"),
-                                                        new Text.Builder("Hello Again"),
+                                                        new Text.Builder("Hello").build(),
+                                                        new Text.Builder("Hello Again").build(),
+                                                        new Text.Builder("Hello Again").build(),
+                                                        new Text.Builder("Hello Again").build(),
+                                                        new Text.Builder("Hello Again").build(),
+                                                        new Text.Builder("Hello Again").build(),
+                                                        new Text.Builder("Hello Again").build(),
+                                                        new Text.Builder("Hello Again").build(),
+                                                        new Text.Builder("Hello Again").build(),
+                                                        new Text.Builder("Hello Again").build(),
+                                                        new Text.Builder("Hello Again").build(),
+                                                        new Text.Builder("Hello Again").build(),
                                                         new Sized(
                                                                 Size.staticSize(new SimpleVec2i(60, 20)),
                                                                 new Button.Builder()
                                                                         .withOnPress((button) -> {
                                                                         })
-                                                                        .build(new Center(new Text.Builder("A Button")))
+                                                                        .build(new Center(new Text.Builder("A Button").build()))
                                                         )
-                                                ))
+                                                )).build()
                 ));
     }
 }

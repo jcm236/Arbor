@@ -18,10 +18,10 @@ public class TestRow implements UIComponent {
                 .build(
                         new Sized(
                                 Size.staticSize(100, 20),
-                                new Button.Builder().build(new Center(new Text.Builder("Hello")))
+                                new Button.Builder().build(new Center(new Text.Builder("Hello").build()))
                         ),
-                        new Text.Builder("Hello"),
-                        new Text.Builder("This is a row")
+                        new Text.Builder("Hello").build(),
+                        new Text.Builder("This is a row").build()
                 ));
     }
 }

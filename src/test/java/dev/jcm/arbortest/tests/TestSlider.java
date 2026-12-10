@@ -19,7 +19,7 @@ public class TestSlider implements UIComponent {
                         Size.staticSize(200, 20),
                         new Slider.Builder()
                                 .withValue(value)
-                                .withOnValueChanged((value) -> this.value = value)
+                                .withOnValueChanged((value) -> this.value = value).build()
                 )
         );
     }

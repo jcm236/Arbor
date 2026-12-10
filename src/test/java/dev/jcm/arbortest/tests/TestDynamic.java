@@ -16,12 +16,12 @@ public class TestDynamic extends DynamicUIComponent implements GuiEventListener 
     @Override
     public UIComponent build(Layout layout, Theme theme) {
         if (clicked) {
-            return new Container.Builder();
+            return new Container.Builder().build();
         }
 
         return new Center(new Sized(
                 Size.staticSize(200, 200),
-                new Container.Builder()
+                new Container.Builder().build()
         ));
     }
 

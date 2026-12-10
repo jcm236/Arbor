@@ -18,8 +18,8 @@ public class TestPadding implements UIComponent {
                 new Container.Builder()
                         .withChild(new Padding(
                                 new Pad.Builder().all(5).build(),
-                                new Container.Builder()
-                        ))
+                                new Container.Builder().build()
+                        )).build()
         ));
     }
 }

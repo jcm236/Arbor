@@ -9,6 +9,6 @@ import dev.jcm.arbor.theme.Theme;
 public class TestCenter implements UIComponent {
     @Override
     public UIComponent build(Layout layout, Theme theme) {
-        return new Center(new Text.Builder("Center!"));
+        return new Center(new Text.Builder("Center!").build());
     }
 }

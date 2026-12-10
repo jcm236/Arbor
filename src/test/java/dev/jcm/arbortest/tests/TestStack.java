@@ -18,12 +18,12 @@ public class TestStack implements UIComponent {
     public UIComponent build(Layout layout, Theme theme) {
         return new Stack(
                 FlexSizeBehaviour.MAX,
-                new Container.Builder(),
+                new Container.Builder().build(),
                 new Center(new Sized(
                         Size.staticSize(new SimpleVec2i(100, 20)),
                         new TextField.Builder()
                                 .withMessage(Component.literal("Hello"))
-                                .withHintText(Component.literal("Hello!")))
+                                .withHintText(Component.literal("Hello!")).build())
                 ));
     }
 }

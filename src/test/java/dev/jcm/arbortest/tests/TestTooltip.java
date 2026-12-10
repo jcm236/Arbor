@@ -14,7 +14,7 @@ public class TestTooltip implements UIComponent {
         return new Center(
                 new Tooltip.Builder()
                         .withComponent(Component.literal("Test"))
-                        .build(new Text.Builder("HALLO!"))
+                        .build(new Text.Builder("HALLO!").build())
         );
     }
 }

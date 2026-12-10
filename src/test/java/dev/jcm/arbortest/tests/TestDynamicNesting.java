@@ -24,7 +24,7 @@ public class TestDynamicNesting implements UIComponent {
         return new Center(new Column.Builder().withSpacing(4).build(
                 new Container.Builder()
                         .withSizeBehaviour(FlexSizeBehaviour.MIN)
-                        .withChild(new Padding(new Pad.Builder().all(5).build(), inContainer)),
+                        .withChild(new Padding(new Pad.Builder().all(5).build(), inContainer)).build(),
                 siblingA,
                 siblingB));
     }
@@ -40,7 +40,7 @@ public class TestDynamicNesting implements UIComponent {
         @Override
         public UIComponent build(Layout layout, Theme theme) {
             UIComponent[] lines = new UIComponent[clicks + 1];
-            for (int i = 0; i <= clicks; i++) lines[i] = new Text.Builder(label + " " + i);
+            for (int i = 0; i <= clicks; i++) lines[i] = new Text.Builder(label + " " + i).build();
             return new Column.Builder().build(lines);
         }
 

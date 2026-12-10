@@ -12,10 +12,10 @@ public class TestColumn implements UIComponent {
     public UIComponent build(Layout layout, Theme theme) {
         return new Center(
                 new Column.Builder().build(
-                        new Text.Builder("Hello1"),
-                        new Text.Builder("Hello2"),
-                        new Text.Builder("Hello3"),
-                        new Text.Builder("Hello4")
+                        new Text.Builder("Hello1").build(),
+                        new Text.Builder("Hello2").build(),
+                        new Text.Builder("Hello3").build(),
+                        new Text.Builder("Hello4").build()
                 ));
     }
 }

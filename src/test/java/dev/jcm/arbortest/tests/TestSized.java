@@ -14,7 +14,7 @@ public class TestSized implements UIComponent {
     public UIComponent build(Layout layout, Theme theme) {
         return new Center(new Sized(
                 Size.percentage(0.2f, 0.05f),
-                new Button.Builder().build(new Center(new Text.Builder("Hello")))
+                new Button.Builder().build(new Center(new Text.Builder("Hello").build()))
         ));
     }
 }

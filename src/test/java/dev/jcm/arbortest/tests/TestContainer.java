@@ -11,6 +11,6 @@ public class TestContainer implements UIComponent {
     @Override
     public UIComponent build(Layout layout, Theme theme) {
         return new Container.Builder()
-                .withChild(new Center(new Text.Builder("Blue!!")));
+                .withChild(new Center(new Text.Builder("Blue!!").build())).build();
     }
 }

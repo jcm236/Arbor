@@ -13,6 +13,6 @@ public class TestAlign implements UIComponent {
         return new Align.Builder()
                 .withVertical(LayoutSetting.END)
                 .withHorizontal(LayoutSetting.CENTER)
-                .build(new Text.Builder("Whats up?"));
+                .build(new Text.Builder("Whats up?").build());
     }
 }

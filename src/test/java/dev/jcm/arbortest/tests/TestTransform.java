@@ -21,7 +21,7 @@ public class TestTransform implements UIComponent {
                         new Sized(Size.staticSize(20, 20),
                                 new Button.Builder()
                                         .withOnPress((btn) -> Arbor.LOGGER.info("Ho"))
-                                        .build(new Text.Builder("Halo"))),
+                                        .build(new Text.Builder("Halo").build())),
                         Transformation.translate(new Vector3f(0, 30, 1))
                 ));
     }

@@ -11,7 +11,7 @@ public class TestText implements UIComponent {
     public UIComponent build(Layout layout, Theme theme) {
         return new Center(
                 new Text.Builder("Wow hello a lot of textttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt")
-                        .withOverflowBehaviour(Text.OverflowBehaviour.ELLIPSIS)
+                        .withOverflowBehaviour(Text.OverflowBehaviour.ELLIPSIS).build()
         );
     }
 }

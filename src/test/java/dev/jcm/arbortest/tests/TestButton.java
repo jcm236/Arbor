@@ -15,7 +15,7 @@ public class TestButton implements UIComponent {
         return new Center(new Sized(
                 Size.staticSize(100, 20),
                 new Button.Builder()
-                        .build(new Center(new Text.Builder("Button")))
+                        .build(new Center(new Text.Builder("Button").build()))
         ));
     }
 }

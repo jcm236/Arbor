@@ -18,7 +18,7 @@ public class TestTextField implements UIComponent {
                         Size.staticSize(200, 20),
                         new TextField.Builder()
                                 .withHintText(Component.literal("Hint Text"))
-                                .withOnChange(Arbor.LOGGER::info)
+                                .withOnChange(Arbor.LOGGER::info).build()
                 )
         );
     }
