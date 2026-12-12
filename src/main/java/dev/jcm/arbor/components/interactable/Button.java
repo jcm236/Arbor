@@ -34,6 +34,11 @@ public final class Button implements PrimitiveUIComponent, GuiEventListener {
     }
 
     @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        return sizeOf(layout, theme);
+    }
+
+    @Override
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext buildContext) {
         SimpleVec2i size = sizeOf(layout, theme);
         width = size.x();
@@ -46,11 +51,6 @@ public final class Button implements PrimitiveUIComponent, GuiEventListener {
         // The child gets exactly the button's box, centred, so labels sit in the middle.
         UIBuilder.build(new Layout(width, height, x, y), theme, new Center(child), buildContext);
         return size;
-    }
-
-    @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
-        return sizeOf(layout, theme);
     }
 
     private SimpleVec2i sizeOf(Layout layout, Theme theme) {
@@ -99,14 +99,14 @@ public final class Button implements PrimitiveUIComponent, GuiEventListener {
             return this;
         }
 
+        /**
+         * Sets size of button. Overrides the size behaviour as MAX
+         */
         public Builder withSize(Size size) {
             this.size = size;
             return this;
         }
 
-        /**
-         * MIN (default): fit the child plus padding. MAX: fill the space it is given.
-         */
         public Builder withSizeBehaviour(FlexSizeBehaviour sizeBehaviour) {
             this.sizeBehaviour = sizeBehaviour;
             return this;

@@ -16,15 +16,15 @@ public class ItemSlotHandler implements ISlotHandler {
     private final ReadOnlyVariable<Boolean> enabled;
     private final ArborContainerMenu.SlotGroup group;
 
+    public ItemSlotHandler(IItemHandler inventory, int index, ReadOnlyVariable<Boolean> enabled) {
+        this(inventory, index, enabled, ArborContainerMenu.SlotGroup.CONTAINER);
+    }
+
     public ItemSlotHandler(IItemHandler inventory, int index, ReadOnlyVariable<Boolean> enabled, ArborContainerMenu.SlotGroup group) {
         this.inventory = inventory;
         this.index = index;
         this.enabled = enabled;
         this.group = group;
-    }
-
-    public ItemSlotHandler(IItemHandler inventory, int index, ReadOnlyVariable<Boolean> enabled) {
-        this(inventory, index, enabled, ArborContainerMenu.SlotGroup.CONTAINER);
     }
 
     @Override

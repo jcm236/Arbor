@@ -15,12 +15,12 @@ public final class Spacer implements PrimitiveUIComponent {
     }
 
     @Override
-    public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
+    public SimpleVec2i measure(Layout layout, Theme theme) {
         return size;
     }
 
     @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
+    public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
         return size;
     }
 }

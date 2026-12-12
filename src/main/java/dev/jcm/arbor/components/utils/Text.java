@@ -30,7 +30,12 @@ public final class Text implements PrimitiveUIComponent, RenderProvider {
         this.overflowBehaviour = overflowBehaviour;
     }
 
-    @Override
+    public enum OverflowBehaviour {
+        OVERFLOW,
+        WRAP,
+        CLIP,
+        ELLIPSIS
+    }    @Override
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
         color = color == null ? theme.getTextColor() : color;
 
@@ -57,41 +62,6 @@ public final class Text implements PrimitiveUIComponent, RenderProvider {
         }
 
         return new SimpleVec2i(width, height);
-    }
-
-    private SimpleVec2i computeSize(Layout layout) {
-        Font font = Minecraft.getInstance().font;
-        int width = font.width(text);
-        boolean willOverflow = width > layout.getWidth();
-        if (willOverflow) width = layout.getWidth();
-        int height = willOverflow && overflowBehaviour == OverflowBehaviour.WRAP
-                ? font.wordWrapHeight(text.getString(), width)
-                : 8;
-        return new SimpleVec2i(width, height);
-    }
-
-    @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
-        return computeSize(layout);
-    }
-
-    @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks, int x, int y, int width, int height) {
-        Font font = Minecraft.getInstance().font;
-
-        switch (overflowBehaviour) {
-            case WRAP -> graphics.drawWordWrap(font, text, x, y, width, color.getAARRGGBB());
-            case ELLIPSIS ->
-                    graphics.drawString(font, font.substrByWidth(text, width - ellipsisWidth).getString() + ellipsisText, x, y, color.getAARRGGBB(), true);
-            default -> graphics.drawString(font, text.getString(), x, y, color.getAARRGGBB(), true);
-        }
-    }
-
-    public enum OverflowBehaviour {
-        OVERFLOW,
-        WRAP,
-        CLIP,
-        ELLIPSIS
     }
 
     public static final class Builder {
@@ -125,5 +95,35 @@ public final class Text implements PrimitiveUIComponent, RenderProvider {
                     overflowBehaviour == null ? OverflowBehaviour.OVERFLOW : overflowBehaviour
             );
         }
+    }    private SimpleVec2i computeSize(Layout layout) {
+        Font font = Minecraft.getInstance().font;
+        int width = font.width(text);
+        boolean willOverflow = width > layout.getWidth();
+        if (willOverflow) width = layout.getWidth();
+        int height = willOverflow && overflowBehaviour == OverflowBehaviour.WRAP
+                ? font.wordWrapHeight(text.getString(), width)
+                : 8;
+        return new SimpleVec2i(width, height);
     }
+
+    @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        return computeSize(layout);
+    }
+
+    @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTicks, int x, int y, int width, int height) {
+        Font font = Minecraft.getInstance().font;
+
+        switch (overflowBehaviour) {
+            case WRAP -> graphics.drawWordWrap(font, text, x, y, width, color.getAARRGGBB());
+            case ELLIPSIS ->
+                    graphics.drawString(font, font.substrByWidth(text, width - ellipsisWidth).getString() + ellipsisText, x, y, color.getAARRGGBB(), true);
+            default -> graphics.drawString(font, text.getString(), x, y, color.getAARRGGBB(), true);
+        }
+    }
+
+
+
+
 }

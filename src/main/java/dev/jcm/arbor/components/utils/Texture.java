@@ -24,6 +24,11 @@ public final class Texture implements PrimitiveUIComponent {
     }
 
     @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        return size;
+    }
+
+    @Override
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
 
         SimpleVec2i position = layout.getPosition(size);
@@ -32,11 +37,6 @@ public final class Texture implements PrimitiveUIComponent {
                 textureSize.x(),
                 textureSize.y()));
 
-        return size;
-    }
-
-    @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
         return size;
     }
 

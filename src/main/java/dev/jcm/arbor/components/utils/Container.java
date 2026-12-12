@@ -23,6 +23,12 @@ public final class Container implements PrimitiveUIComponent {
     }
 
     @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        if (child == null || sizeBehaviour != FlexSizeBehaviour.MIN) return layout.getSize();
+        return UIBuilder.measure(layout, theme, child);
+    }
+
+    @Override
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
         if (child == null && !drawBackground) {
             return layout.getSize();
@@ -49,12 +55,6 @@ public final class Container implements PrimitiveUIComponent {
 
         context.addAll(innerContext);
         return size;
-    }
-
-    @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
-        if (child == null || sizeBehaviour != FlexSizeBehaviour.MIN) return layout.getSize();
-        return UIBuilder.measure(layout, theme, child);
     }
 
     public static final class Builder {

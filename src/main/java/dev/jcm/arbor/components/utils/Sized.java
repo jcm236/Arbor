@@ -22,6 +22,11 @@ public final class Sized implements PrimitiveUIComponent {
     }
 
     @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        return resolveSize(layout);
+    }
+
+    @Override
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
         SimpleVec2i componentSize = size.get(layout.getSize());
 
@@ -43,10 +48,5 @@ public final class Sized implements PrimitiveUIComponent {
     private SimpleVec2i resolveSize(Layout layout) {
         SimpleVec2i componentSize = size.get(layout.getSize());
         return componentSize.outside(layout.getSize()) ? layout.getSize() : componentSize;
-    }
-
-    @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
-        return resolveSize(layout);
     }
 }

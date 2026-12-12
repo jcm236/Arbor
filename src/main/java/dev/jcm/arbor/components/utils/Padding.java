@@ -21,6 +21,13 @@ public final class Padding implements PrimitiveUIComponent {
     }
 
     @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        if (pad == null) return UIBuilder.measure(layout, theme, child);
+        pushPadding(layout);                     // safe: measure gets a copy, so no pops needed
+        return UIBuilder.measure(layout, theme, child).addNew(pad.getSize());
+    }
+
+    @Override
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
         if (pad == null) {
             return UIBuilder.build(layout, theme, child, context);
@@ -57,12 +64,5 @@ public final class Padding implements PrimitiveUIComponent {
             layout.pushOffset(Axis.VERTICAL, pad.top());
             layout.pushSizeMod(Axis.VERTICAL, -pad.bottom() - pad.top());
         }
-    }
-
-    @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
-        if (pad == null) return UIBuilder.measure(layout, theme, child);
-        pushPadding(layout);                     // safe: measure gets a copy, so no pops needed
-        return UIBuilder.measure(layout, theme, child).addNew(pad.getSize());
     }
 }

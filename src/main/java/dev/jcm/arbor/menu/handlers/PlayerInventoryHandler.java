@@ -44,11 +44,6 @@ public class PlayerInventoryHandler implements ISlotHandler {
         }
 
         @Override
-        public boolean isActive() {
-            return enabled.getValue();
-        }
-
-        @Override
         public boolean mayPlace(@NotNull ItemStack stack) {
             return enabled.getValue() && super.mayPlace(stack);
         }
@@ -56,6 +51,11 @@ public class PlayerInventoryHandler implements ISlotHandler {
         @Override
         public boolean mayPickup(Player playerIn) {
             return enabled.getValue() && super.mayPickup(playerIn);
+        }
+
+        @Override
+        public boolean isActive() {
+            return enabled.getValue();
         }
     }
 }

@@ -21,7 +21,7 @@ import org.lwjgl.glfw.GLFW;
 @Mod.EventBusSubscriber(modid = Arbor.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class LayoutDebug {
     public static final Lazy<KeyMapping> DEBUG_TOGGLE = Lazy.of(() -> new KeyMapping(
-            "key.arbor.layout", // Will be localized using this translation key
+                    "key.arbor.layout", // Will be localized using this translation key
                     InputConstants.Type.KEYSYM, // Default mapping is on the keyboard
                     GLFW.GLFW_KEY_F8, // Default key is P
                     "key.categories.misc" // Mapping will be in the misc category
@@ -36,7 +36,8 @@ public final class LayoutDebug {
         String label = component.getClass().getSimpleName() + " " + size.x() + "x" + size.y();
         context.renderables().add((g, mx, my, pt) -> g.renderOutline(pos.x(), pos.y(), size.x(), size.y(), color));
         context.tooltips().add((g, mx, my, pt) -> {
-            if (SimpleVec2i.within(mx, my, pos, size)) g.drawString(Minecraft.getInstance().font, label, mx + 8, my - 10, color);
+            if (SimpleVec2i.within(mx, my, pos, size))
+                g.drawString(Minecraft.getInstance().font, label, mx + 8, my - 10, color);
         });
     }
 
@@ -48,7 +49,7 @@ public final class LayoutDebug {
     }
 
     @SubscribeEvent
-    public static void screenKeyPress(ScreenEvent.KeyPressed.Pre event){
+    public static void screenKeyPress(ScreenEvent.KeyPressed.Pre event) {
         if (!FMLEnvironment.production) {
             if (DEBUG_TOGGLE.get().matches(event.getKeyCode(), event.getScanCode())) {
                 enabled = !enabled;

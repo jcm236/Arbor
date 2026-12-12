@@ -31,6 +31,12 @@ public class Flex implements PrimitiveUIComponent {
     }
 
     @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        SizePlan p = plan(layout, theme);
+        return mainAxis == Axis.HORIZONTAL ? new SimpleVec2i(p.mainSize(), p.crossSize()) : new SimpleVec2i(p.crossSize(), p.mainSize());
+    }
+
+    @Override
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
         Axis cross = mainAxis == Axis.HORIZONTAL ? Axis.VERTICAL : Axis.HORIZONTAL;
         int n = children.size();
@@ -49,8 +55,6 @@ public class Flex implements PrimitiveUIComponent {
         return mainAxis == Axis.HORIZONTAL ? new SimpleVec2i(plan.mainSize(), plan.crossSize()) : new SimpleVec2i(plan.crossSize(), plan.mainSize());
     }
 
-    private record SizePlan(int[] lengths, int mainSize, int crossSize) {}
-
     private SizePlan plan(Layout layout, Theme theme) {
         Axis cross = mainAxis == Axis.HORIZONTAL ? Axis.VERTICAL : Axis.HORIZONTAL;
         int n = children.size();
@@ -68,13 +72,10 @@ public class Flex implements PrimitiveUIComponent {
         return new SizePlan(lengths, mainSize, crossSize);
     }
 
-    @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
-        SizePlan p = plan(layout, theme);
-        return mainAxis == Axis.HORIZONTAL ? new SimpleVec2i(p.mainSize(), p.crossSize()) : new SimpleVec2i(p.crossSize(), p.mainSize());
-    }
-
     private static int along(SimpleVec2i v, Axis axis) {
         return axis == Axis.HORIZONTAL ? v.x() : v.y();
+    }
+
+    private record SizePlan(int[] lengths, int mainSize, int crossSize) {
     }
 }

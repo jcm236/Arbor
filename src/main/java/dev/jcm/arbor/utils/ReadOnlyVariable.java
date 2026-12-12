@@ -8,13 +8,6 @@ import java.util.function.Function;
  */
 public interface ReadOnlyVariable<T> {
 
-    T getValue();
-
-    /**
-     * @return a Runnable that removes the listener
-     */
-    Runnable addListener(Consumer<? super T> listener);
-
     /**
      * @return A view that applies {@code mapper} to this variable's value whenever it's read.
      */
@@ -32,4 +25,11 @@ public interface ReadOnlyVariable<T> {
             }
         };
     }
+
+    T getValue();
+
+    /**
+     * @return a Runnable that removes the listener
+     */
+    Runnable addListener(Consumer<? super T> listener);
 }

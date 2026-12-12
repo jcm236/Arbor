@@ -35,6 +35,11 @@ public final class Tooltip implements PrimitiveUIComponent {
     }
 
     @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        return UIBuilder.measure(layout, theme, child);
+    }
+
+    @Override
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
         Minecraft minecraft = Minecraft.getInstance();
         Font fontRenderer = minecraft.font;
@@ -56,11 +61,6 @@ public final class Tooltip implements PrimitiveUIComponent {
         });
 
         return size;
-    }
-
-    @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
-        return UIBuilder.measure(layout, theme, child);
     }
 
     public static final class Builder {

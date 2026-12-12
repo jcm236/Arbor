@@ -1,6 +1,7 @@
 package dev.jcm.arbor.theme;
 
 import dev.jcm.arbor.Arbor;
+import dev.jcm.arbor.components.display.ProgressBar;
 import dev.jcm.arbor.utils.Color;
 import dev.jcm.arbor.utils.InteractableState;
 import net.minecraft.client.gui.Font;
@@ -39,6 +40,18 @@ public class MinecraftTheme implements Theme {
     public void drawScrollbar(GuiGraphics graphics, int x, int y, int width, int height, float partialTicks, int mouseX, int mouseY) {
         graphics.fill(x, y, x + width, y + height, 0xFF8B8B8B);
         graphics.fill(x, y, x + width - 1, y + height - 1, 0xFFC6C6C6);
+    }
+
+    @Override
+    public void drawProgress(GuiGraphics g, int x, int y, int w, int h, float progress, ProgressBar.Direction direction, int color) {
+        g.fill(x, y, x + w, y + h, 0xFF373737);
+        int fw = Math.round(w * progress), fh = Math.round(h * progress);
+        switch (direction) {
+            case RIGHT -> g.fill(x, y, x + fw, y + h, color);
+            case LEFT -> g.fill(x + w - fw, y, x + w, y + h, color);
+            case UP -> g.fill(x, y + h - fh, x + w, y + h, color);
+            case DOWN -> g.fill(x, y, x + w, y + fh, color);
+        }
     }
 
     @Override

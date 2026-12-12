@@ -29,6 +29,11 @@ public final class Clip implements PrimitiveUIComponent {
     }
 
     @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        return UIBuilder.measure(layout, theme, child);
+    }
+
+    @Override
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
 
         List<Renderable> childrenRenderables = new ArrayList<>();
@@ -57,13 +62,13 @@ public final class Clip implements PrimitiveUIComponent {
                 return inside(x, y) && super.mouseScrolled(x, y, delta);
             }
 
+            private boolean inside(double x, double y) {
+                return SimpleVec2i.within((int) x, (int) y, scaledPosition, scaledClipSize);
+            }
+
             @Override
             public boolean isMouseOver(double x, double y) {
                 return inside(x, y);
-            }
-
-            private boolean inside(double x, double y) {
-                return SimpleVec2i.within((int) x, (int) y, scaledPosition, scaledClipSize);
             }
         });
 
@@ -88,11 +93,6 @@ public final class Clip implements PrimitiveUIComponent {
         });
 
         return childSize;
-    }
-
-    @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
-        return UIBuilder.measure(layout, theme, child);
     }
 
     public static final class Builder {

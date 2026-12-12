@@ -6,8 +6,8 @@ import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.menu.MenuSlot;
 import dev.jcm.arbor.menu.handlers.PlayerInventoryHandler;
 import dev.jcm.arbor.theme.Theme;
-import dev.jcm.arbor.utils.SimpleVec2i;
 import dev.jcm.arbor.utils.ReadOnlyVariable;
+import dev.jcm.arbor.utils.SimpleVec2i;
 
 public class PlayerInventory implements PrimitiveUIComponent {
 
@@ -16,6 +16,11 @@ public class PlayerInventory implements PrimitiveUIComponent {
 
     public PlayerInventory(ReadOnlyVariable<Boolean> enabled) {
         this.enabled = enabled;
+    }
+
+    @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        return SIZE;
     }
 
     @Override
@@ -36,11 +41,6 @@ public class PlayerInventory implements PrimitiveUIComponent {
             }
         });
 
-        return SIZE;
-    }
-
-    @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
         return SIZE;
     }
 }

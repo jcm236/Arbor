@@ -27,6 +27,14 @@ public final class Stack implements PrimitiveUIComponent {
     }
 
     @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        if (sizeBehaviour == FlexSizeBehaviour.MAX) return layout.getSize();
+        SimpleVec2i size = SimpleVec2i.zero();
+        for (UIComponent child : children) size = size.max(UIBuilder.measure(layout, theme, child));
+        return size;
+    }
+
+    @Override
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
         if (sizeBehaviour == FlexSizeBehaviour.MAX) {
             for (UIComponent child : children) {
@@ -45,14 +53,6 @@ public final class Stack implements PrimitiveUIComponent {
         }
 
         context.addAll(childContext);
-        return size;
-    }
-
-    @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
-        if (sizeBehaviour == FlexSizeBehaviour.MAX) return layout.getSize();
-        SimpleVec2i size = SimpleVec2i.zero();
-        for (UIComponent child : children) size = size.max(UIBuilder.measure(layout, theme, child));
         return size;
     }
 

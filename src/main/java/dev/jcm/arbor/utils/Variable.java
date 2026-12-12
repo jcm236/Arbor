@@ -29,6 +29,12 @@ public class Variable<T> implements ReadOnlyVariable<T> {
         }
     }
 
+    @Override
+    public Runnable addListener(Consumer<? super T> listener) {
+        listeners.add(listener);
+        return () -> listeners.remove(listener);
+    }
+
     /**
      * True once each change. Use this if you poll continuously.
      */
@@ -36,12 +42,6 @@ public class Variable<T> implements ReadOnlyVariable<T> {
         boolean result = changed;
         changed = false;
         return result;
-    }
-
-    @Override
-    public Runnable addListener(Consumer<? super T> listener) {
-        listeners.add(listener);
-        return () -> listeners.remove(listener);
     }
 
     public void removeListener(Consumer<? super T> listener) {

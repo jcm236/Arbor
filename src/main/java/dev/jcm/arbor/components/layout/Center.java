@@ -19,6 +19,11 @@ public final class Center implements PrimitiveUIComponent {
     }
 
     @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        return UIBuilder.measure(layout, theme, child);
+    }
+
+    @Override
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
         layout.pushLayoutSetting(Axis.HORIZONTAL, LayoutSetting.CENTER);
         layout.pushLayoutSetting(Axis.VERTICAL, LayoutSetting.CENTER);
@@ -29,10 +34,5 @@ public final class Center implements PrimitiveUIComponent {
         layout.popLayoutSetting(Axis.VERTICAL);
 
         return size;
-    }
-
-    @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
-        return UIBuilder.measure(layout, theme, child);
     }
 }

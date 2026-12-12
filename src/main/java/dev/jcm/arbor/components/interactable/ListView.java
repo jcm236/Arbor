@@ -43,6 +43,30 @@ public final class ListView extends DynamicUIComponent implements PrimitiveUICom
     }
 
     @Override
+    public boolean mouseScrolled(double pMouseX, double pMouseY, double pScroll) {
+        scroll.setOffset(Mth.clamp(scroll.getOffset() + (pScroll > 0 ? 8 : -8), -maxScroll, 0));
+        return true;
+    }
+
+    @Override
+    public boolean isMouseOver(double pMouseX, double pMouseY) {
+        return SimpleVec2i.within((int) pMouseX, (int) pMouseY, position, size);
+    }
+
+    private int clamp(int x, int min, int max) {
+        if (x < min) {
+            return min;
+        }
+
+        return Math.min(x, max);
+    }
+
+    @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        return layout.getSize();
+    }
+
+    @Override
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
         size = layout.getSize();
         position = layout.getPosition(size);
@@ -63,25 +87,6 @@ public final class ListView extends DynamicUIComponent implements PrimitiveUICom
             });
         }
         return size;
-    }
-
-    @Override
-    public boolean mouseScrolled(double pMouseX, double pMouseY, double pScroll) {
-        scroll.setOffset(Mth.clamp(scroll.getOffset() + (pScroll > 0 ? 8 : -8), -maxScroll, 0));
-        return true;
-    }
-
-    @Override
-    public boolean isMouseOver(double pMouseX, double pMouseY) {
-        return SimpleVec2i.within((int) pMouseX, (int) pMouseY, position, size);
-    }
-
-    private int clamp(int x, int min, int max) {
-        if (x < min) {
-            return min;
-        }
-
-        return Math.min(x, max);
     }
 
     public static final class Builder {
@@ -108,9 +113,7 @@ public final class ListView extends DynamicUIComponent implements PrimitiveUICom
         public ListView build(List<UIComponent> children) {
             return new ListView(children, childrenAlignment == null ? LayoutSetting.CENTER : childrenAlignment, spacing);
         }
-    }
-
-    @Override
+    }    @Override
     public void setFocused(boolean pFocused) {
         focus = pFocused;
     }
@@ -121,8 +124,5 @@ public final class ListView extends DynamicUIComponent implements PrimitiveUICom
         return focus;
     }
 
-    @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
-        return layout.getSize();
-    }
+
 }

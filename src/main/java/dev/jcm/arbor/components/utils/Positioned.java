@@ -18,13 +18,13 @@ public final class Positioned implements PrimitiveUIComponent {
     }
 
     @Override
-    public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
-        Layout childLayout = new Layout(layout.getWidth(), layout.getHeight(), position.x(), position.y());
-        return UIBuilder.build(childLayout, theme, child, context);
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        return UIBuilder.measure(new Layout(layout.getWidth(), layout.getHeight(), position.x(), position.y()), theme, child);
     }
 
     @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
-        return UIBuilder.measure(new Layout(layout.getWidth(), layout.getHeight(), position.x(), position.y()), theme, child);
+    public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
+        Layout childLayout = new Layout(layout.getWidth(), layout.getHeight(), position.x(), position.y());
+        return UIBuilder.build(childLayout, theme, child, context);
     }
 }

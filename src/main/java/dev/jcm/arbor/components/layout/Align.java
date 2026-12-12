@@ -23,6 +23,11 @@ public final class Align implements PrimitiveUIComponent {
     }
 
     @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        return UIBuilder.measure(layout, theme, child);
+    }
+
+    @Override
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
         if (horizontal != null) {
             layout.pushLayoutSetting(Axis.HORIZONTAL, horizontal);
@@ -44,12 +49,6 @@ public final class Align implements PrimitiveUIComponent {
 
         return size;
     }
-
-    @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
-        return UIBuilder.measure(layout, theme, child);
-    }
-
 
     public static final class Builder {
         private LayoutSetting horizontal;

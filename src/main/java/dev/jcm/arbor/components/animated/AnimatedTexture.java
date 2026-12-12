@@ -5,8 +5,8 @@ import dev.jcm.arbor.components.base.PrimitiveUIComponent;
 import dev.jcm.arbor.components.base.UIComponent;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.theme.Theme;
-import dev.jcm.arbor.utils.SimpleVec2i;
 import dev.jcm.arbor.utils.ReadOnlyVariable;
+import dev.jcm.arbor.utils.SimpleVec2i;
 import net.minecraft.resources.ResourceLocation;
 
 public class AnimatedTexture implements PrimitiveUIComponent {
@@ -28,6 +28,11 @@ public class AnimatedTexture implements PrimitiveUIComponent {
     }
 
     @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        return size;
+    }
+
+    @Override
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
         SimpleVec2i position = layout.getPosition(size);
 
@@ -46,11 +51,6 @@ public class AnimatedTexture implements PrimitiveUIComponent {
             }
         });
 
-        return size;
-    }
-
-    @Override
-    public SimpleVec2i measure(Layout layout, Theme theme) {
         return size;
     }
 
