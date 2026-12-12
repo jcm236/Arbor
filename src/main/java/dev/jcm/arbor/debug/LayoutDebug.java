@@ -42,19 +42,23 @@ public final class LayoutDebug {
     }
 
     @SubscribeEvent
-    public static void registerBindings(RegisterKeyMappingsEvent event) {
-        if (!FMLEnvironment.production) {
-            event.register(DEBUG_TOGGLE.get());
-        }
-    }
-
-    @SubscribeEvent
     public static void screenKeyPress(ScreenEvent.KeyPressed.Pre event) {
         if (!FMLEnvironment.production) {
             if (DEBUG_TOGGLE.get().matches(event.getKeyCode(), event.getScanCode())) {
                 enabled = !enabled;
                 Screen screen = event.getScreen();
                 screen.resize(Minecraft.getInstance(), screen.width, screen.height);
+            }
+        }
+    }
+
+
+    @Mod.EventBusSubscriber(modid = Arbor.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
+    public static class Registerer {
+        @SubscribeEvent
+        public static void registerBindings(RegisterKeyMappingsEvent event) {
+            if (!FMLEnvironment.production) {
+                event.register(DEBUG_TOGGLE.get());
             }
         }
     }
