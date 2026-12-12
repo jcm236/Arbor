@@ -21,7 +21,7 @@ public final class Checkbox implements UIComponent {
         this.initial = initial;
         this.onChange = onChange;
     }
-    
+
     public void withSize(Size size) {
         this.size = size;
     }

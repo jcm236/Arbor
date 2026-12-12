@@ -53,14 +53,6 @@ public final class Button implements PrimitiveUIComponent, GuiEventListener {
         return size;
     }
 
-    private SimpleVec2i sizeOf(Layout layout, Theme theme) {
-        if (sizeBehaviour == FlexSizeBehaviour.MAX) return layout.getSize();
-        SimpleVec2i content = UIBuilder.measure(layout, theme, child);
-        int w = Math.min(content.x() + PAD_X * 2, layout.getWidth());
-        int h = Math.min(Math.max(content.y(), MIN_HEIGHT), layout.getHeight());
-        return new SimpleVec2i(w, h);
-    }
-
     private InteractableState getInteractableState(int pMouseX, int pMouseY) {
         if (onPress == null) {
             return InteractableState.DISABLED;
@@ -73,6 +65,14 @@ public final class Button implements PrimitiveUIComponent, GuiEventListener {
 
     private boolean isHovered(int pMouseX, int pMouseY) {
         return pMouseX >= x && pMouseX < x + width && pMouseY >= y && pMouseY < y + height;
+    }
+
+    private SimpleVec2i sizeOf(Layout layout, Theme theme) {
+        if (sizeBehaviour == FlexSizeBehaviour.MAX) return layout.getSize();
+        SimpleVec2i content = UIBuilder.measure(layout, theme, child);
+        int w = Math.min(content.x() + PAD_X * 2, layout.getWidth());
+        int h = Math.min(Math.max(content.y(), MIN_HEIGHT), layout.getHeight());
+        return new SimpleVec2i(w, h);
     }
 
     @Override

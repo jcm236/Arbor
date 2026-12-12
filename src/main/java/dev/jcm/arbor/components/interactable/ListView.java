@@ -113,7 +113,9 @@ public final class ListView extends DynamicUIComponent implements PrimitiveUICom
         public ListView build(List<UIComponent> children) {
             return new ListView(children, childrenAlignment == null ? LayoutSetting.CENTER : childrenAlignment, spacing);
         }
-    }    @Override
+    }
+
+    @Override
     public void setFocused(boolean pFocused) {
         focus = pFocused;
     }

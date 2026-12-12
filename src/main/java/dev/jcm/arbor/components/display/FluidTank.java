@@ -40,7 +40,8 @@ public final class FluidTank implements PrimitiveUIComponent {
             FluidStack stack = fluid.getValue();
             if (stack.isEmpty()) return;
             IClientFluidTypeExtensions ext = IClientFluidTypeExtensions.of(stack.getFluid());
-            TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(ext.getStillTexture(stack));            int tint = ext.getTintColor(stack);
+            TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(ext.getStillTexture(stack));
+            int tint = ext.getTintColor(stack);
             int filled = Math.round(size.y() * Math.min(1f, stack.getAmount() / (float) capacity));
             int bottom = pos.y() + size.y();
             g.enableScissor(pos.x(), bottom - filled, pos.x() + size.x(), bottom);
@@ -52,7 +53,8 @@ public final class FluidTank implements PrimitiveUIComponent {
             }
             RenderSystem.setShaderColor(1, 1, 1, 1);
             g.disableScissor();
-        }); context.tooltips().add((g, mx, my, pt) -> {
+        });
+        context.tooltips().add((g, mx, my, pt) -> {
             FluidStack stack = fluid.getValue();
             if (!stack.isEmpty() && SimpleVec2i.within(mx, my, pos, size)) {
                 g.renderComponentTooltip(Minecraft.getInstance().font, List.of(stack.getDisplayName(), Component.literal(stack.getAmount() + " / " + capacity + " mB")), mx, my);

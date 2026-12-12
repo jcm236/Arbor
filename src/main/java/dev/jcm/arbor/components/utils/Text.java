@@ -35,33 +35,6 @@ public final class Text implements PrimitiveUIComponent, RenderProvider {
         WRAP,
         CLIP,
         ELLIPSIS
-    }    @Override
-    public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
-        color = color == null ? theme.getTextColor() : color;
-
-        Font fontRenderer = Minecraft.getInstance().font;
-        ellipsisWidth = fontRenderer.width(ellipsisText);
-
-        SimpleVec2i size = this.measure(layout, theme);
-        int width = size.x();
-        int height = size.y();
-
-        int x = layout.getPosition(Axis.HORIZONTAL, width);
-        int y = layout.getPosition(Axis.VERTICAL, height);
-
-        int finalWidth = width;
-        if (overflowBehaviour != OverflowBehaviour.CLIP) {
-            context.renderables().add((graphics, pMouseX, pMouseY, pPartialTicks) -> render(graphics, pMouseX, pMouseY, pPartialTicks, x, y, finalWidth, height));
-        } else {
-            UIBuilder.build(
-                    new Layout(width, height, x, y),
-                    theme,
-                    new Clip.Builder().build(new Render(this)),
-                    context
-            );
-        }
-
-        return new SimpleVec2i(width, height);
     }
 
     public static final class Builder {
@@ -95,7 +68,38 @@ public final class Text implements PrimitiveUIComponent, RenderProvider {
                     overflowBehaviour == null ? OverflowBehaviour.OVERFLOW : overflowBehaviour
             );
         }
-    }    private SimpleVec2i computeSize(Layout layout) {
+    }    @Override
+    public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
+        color = color == null ? theme.getTextColor() : color;
+
+        Font fontRenderer = Minecraft.getInstance().font;
+        ellipsisWidth = fontRenderer.width(ellipsisText);
+
+        SimpleVec2i size = this.measure(layout, theme);
+        int width = size.x();
+        int height = size.y();
+
+        int x = layout.getPosition(Axis.HORIZONTAL, width);
+        int y = layout.getPosition(Axis.VERTICAL, height);
+
+        int finalWidth = width;
+        if (overflowBehaviour != OverflowBehaviour.CLIP) {
+            context.renderables().add((graphics, pMouseX, pMouseY, pPartialTicks) -> render(graphics, pMouseX, pMouseY, pPartialTicks, x, y, finalWidth, height));
+        } else {
+            UIBuilder.build(
+                    new Layout(width, height, x, y),
+                    theme,
+                    new Clip.Builder().build(new Render(this)),
+                    context
+            );
+        }
+
+        return new SimpleVec2i(width, height);
+    }
+
+
+
+    private SimpleVec2i computeSize(Layout layout) {
         Font font = Minecraft.getInstance().font;
         int width = font.width(text);
         boolean willOverflow = width > layout.getWidth();
@@ -122,8 +126,6 @@ public final class Text implements PrimitiveUIComponent, RenderProvider {
             default -> graphics.drawString(font, text.getString(), x, y, color.getAARRGGBB(), true);
         }
     }
-
-
 
 
 }
