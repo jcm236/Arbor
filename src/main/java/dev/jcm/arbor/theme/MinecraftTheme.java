@@ -55,6 +55,13 @@ public class MinecraftTheme implements Theme {
     }
 
     @Override
+    public void drawTank(GuiGraphics g, int x, int y, int w, int h) {
+        g.fill(x, y, x + w, y + h, 0xFF373737);
+        g.fill(x + 1, y + 1, x + w, y + h, 0xFFFFFFFF);
+        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xFF8B8B8B);
+    }
+
+    @Override
     public void drawSlider(double sliderValue, GuiGraphics graphics, int x, int y, int width, int height, float partialTicks, int mouseX, int mouseY, boolean hoveredOrFocused) {
         graphics.blitNineSliced(SLIDER_TEXTURE, x, y, width, height, 20, 4, 200, 20, 0, 0);
         graphics.blitNineSliced(SLIDER_TEXTURE, x + (int) (sliderValue * (width - 8)), y, 8, height,

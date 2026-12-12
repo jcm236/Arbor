@@ -20,6 +20,8 @@ public interface Theme {
 
     void drawProgress(GuiGraphics g, int x, int y, int w, int h, float progress, Direction direction, int color);
 
+    void drawTank(GuiGraphics g, int x, int y, int w, int h);
+
     void drawSlider(double sliderValue, GuiGraphics graphics, int x, int y, int width, int height, float partialTicks, int mouseX, int mouseY, boolean isHoveredOrFocused);
 
     void drawTooltip(GuiGraphics graphics, int mouseX, int mouseY, Font font, List<ClientTooltipComponent> tooltips, Optional<ClientTooltipPositioner> positioner);

@@ -36,18 +36,21 @@ public final class FluidTank implements PrimitiveUIComponent {
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
         SimpleVec2i pos = layout.getPosition(size);
         context.renderables().add((g, mx, my, pt) -> {
-            theme.drawSlot(g, pos.x(), pos.y());
+            theme.drawTank(g, pos.x(), pos.y(), size.x(), size.y());
             FluidStack stack = fluid.getValue();
             if (stack.isEmpty()) return;
+
+            int left = pos.x() + 1, top = pos.y() + 1, w = size.x() - 2, h = size.y() - 2;
             IClientFluidTypeExtensions ext = IClientFluidTypeExtensions.of(stack.getFluid());
             TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(ext.getStillTexture(stack));
             int tint = ext.getTintColor(stack);
-            int filled = Math.round(size.y() * Math.min(1f, stack.getAmount() / (float) capacity));
-            int bottom = pos.y() + size.y();
-            g.enableScissor(pos.x(), bottom - filled, pos.x() + size.x(), bottom);
+            int filled = Math.round(h * Math.min(1f, stack.getAmount() / (float) capacity));
+            int bottom = top + h;
+
+            g.enableScissor(left, bottom - filled, left + w, bottom);
             RenderSystem.setShaderColor((tint >> 16 & 255) / 255f, (tint >> 8 & 255) / 255f, (tint & 255) / 255f, (tint >>> 24) / 255f);
             for (int ty = bottom - 16; ty > bottom - filled - 16; ty -= 16) {
-                for (int tx = pos.x(); tx < pos.x() + size.x(); tx += 16) {
+                for (int tx = left; tx < left + w; tx += 16) {
                     g.blit(tx, ty, 0, 16, 16, sprite);
                 }
             }

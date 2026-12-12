@@ -31,10 +31,7 @@ public final class Text implements PrimitiveUIComponent, RenderProvider {
     }
 
     public enum OverflowBehaviour {
-        OVERFLOW,
-        WRAP,
-        CLIP,
-        ELLIPSIS
+        OVERFLOW, WRAP, CLIP, ELLIPSIS
     }
 
     public static final class Builder {
@@ -62,13 +59,11 @@ public final class Text implements PrimitiveUIComponent, RenderProvider {
         }
 
         public Text build() {
-            return new Text(
-                    text,
-                    color,
-                    overflowBehaviour == null ? OverflowBehaviour.OVERFLOW : overflowBehaviour
-            );
+            return new Text(text, color, overflowBehaviour == null ? OverflowBehaviour.OVERFLOW : overflowBehaviour);
         }
-    }    @Override
+    }
+
+    @Override
     public SimpleVec2i build(Layout layout, Theme theme, BuildContext context) {
         color = color == null ? theme.getTextColor() : color;
 
@@ -86,17 +81,11 @@ public final class Text implements PrimitiveUIComponent, RenderProvider {
         if (overflowBehaviour != OverflowBehaviour.CLIP) {
             context.renderables().add((graphics, pMouseX, pMouseY, pPartialTicks) -> render(graphics, pMouseX, pMouseY, pPartialTicks, x, y, finalWidth, height));
         } else {
-            UIBuilder.build(
-                    new Layout(width, height, x, y),
-                    theme,
-                    new Clip.Builder().build(new Render(this)),
-                    context
-            );
+            UIBuilder.build(new Layout(width, height, x, y), theme, new Clip.Builder().build(new Render(this)), context);
         }
 
         return new SimpleVec2i(width, height);
     }
-
 
 
     private SimpleVec2i computeSize(Layout layout) {
@@ -104,9 +93,7 @@ public final class Text implements PrimitiveUIComponent, RenderProvider {
         int width = font.width(text);
         boolean willOverflow = width > layout.getWidth();
         if (willOverflow) width = layout.getWidth();
-        int height = willOverflow && overflowBehaviour == OverflowBehaviour.WRAP
-                ? font.wordWrapHeight(text.getString(), width)
-                : 8;
+        int height = willOverflow && overflowBehaviour == OverflowBehaviour.WRAP ? font.wordWrapHeight(text.getString(), width) : 8;
         return new SimpleVec2i(width, height);
     }
 

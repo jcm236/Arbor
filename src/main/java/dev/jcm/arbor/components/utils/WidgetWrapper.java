@@ -28,4 +28,9 @@ public final class WidgetWrapper implements PrimitiveUIComponent {
 
         return layout.getSize();
     }
+
+    @Override
+    public SimpleVec2i measure(Layout layout, Theme theme) {
+        return layout.getSize();
+    }
 }
