@@ -3,7 +3,6 @@ package dev.jcm.arbor.components.interactable;
 import dev.jcm.arbor.components.base.DynamicUIComponent;
 import dev.jcm.arbor.components.base.UIComponent;
 import dev.jcm.arbor.components.layout.Column;
-import dev.jcm.arbor.components.utils.Sized;
 import dev.jcm.arbor.components.utils.Text;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.theme.Theme;
@@ -32,10 +31,12 @@ public final class RadioGroup<T> extends DynamicUIComponent {
         List<UIComponent> rows = new ArrayList<>();
         for (T option : options) {
             boolean on = Objects.equals(option, selected.getValue());
-            rows.add(new Sized(max -> new SimpleVec2i(max.x(), 16), new Button.Builder().withOnPress(b -> {
-                selected.setValue(option);
-                rebuild();
-            }).build(new Text.Builder(Component.literal(on ? "● " : "○ ").append(label.apply(option))).build())));
+            rows.add(new Button.Builder()
+                    .withSize(max -> new SimpleVec2i(max.x(), 16))
+                    .withOnPress(b -> {
+                        selected.setValue(option);
+                        rebuild();
+                    }).build(new Text.Builder(Component.literal(on ? "● " : "○ ").append(label.apply(option))).build()));
         }
         return new Column.Builder().withSpacing(2).build(rows);
     }

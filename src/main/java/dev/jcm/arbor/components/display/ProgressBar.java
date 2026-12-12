@@ -2,6 +2,7 @@ package dev.jcm.arbor.components.display;
 
 import dev.jcm.arbor.build.BuildContext;
 import dev.jcm.arbor.components.base.PrimitiveUIComponent;
+import dev.jcm.arbor.layout.Direction;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.theme.Theme;
 import dev.jcm.arbor.utils.ReadOnlyVariable;
@@ -32,6 +33,4 @@ public final class ProgressBar implements PrimitiveUIComponent {
         context.renderables().add((g, mx, my, pt) -> theme.drawProgress(g, pos.x(), pos.y(), size.x(), size.y(), Mth.clamp(progress.getValue(), 0f, 1f), direction, color));
         return size;
     }
-
-    public enum Direction {RIGHT, LEFT, UP, DOWN}
 }

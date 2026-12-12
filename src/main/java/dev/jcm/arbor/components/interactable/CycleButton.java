@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
-final class CycleButton<V> extends DynamicUIComponent {
+public final class CycleButton<V> extends DynamicUIComponent {
     private final List<V> options;
     private final Function<V, Component> label;
     private final Consumer<V> onChange;

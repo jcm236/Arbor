@@ -6,6 +6,7 @@ import dev.jcm.arbor.components.utils.WidgetWrapper;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.theme.Theme;
 import dev.jcm.arbor.utils.Size;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 
 import java.util.function.Consumer;
@@ -35,6 +36,7 @@ public final class Checkbox implements UIComponent {
                 onChange.accept(selected());
             }
         });
-        return size == null ? wrapper : new Sized(this.size, wrapper);
+        Size defaultSize = Size.staticSize(24 + Minecraft.getInstance().font.width(label), 20);
+        return new Sized(size == null ? defaultSize : size, wrapper);
     }
 }

@@ -31,10 +31,12 @@ public final class Tabs extends DynamicUIComponent {
         for (int i = 0; i < titles.size(); i++) {
             int index = i;
             Component title = i == selected ? titles.get(i).copy().withStyle(ChatFormatting.UNDERLINE) : titles.get(i);
-            buttons.add(new Sized(Size.staticSize(60, 20), new Button.Builder().withOnPress(b -> {
-                selected = index;
-                rebuild();
-            }).build(new Center(new Text.Builder(title).build()))));
+            buttons.add(new Button.Builder()
+                    .withSize(Size.staticSize(60, 20))
+                    .withOnPress(b -> {
+                        selected = index;
+                        rebuild();
+                    }).build(new Center(new Text.Builder(title).build())));
         }
         return new Column.Builder().withSpacing(4).build(new Row.Builder().withSpacing(2).build(buttons), pages.get(selected));
     }

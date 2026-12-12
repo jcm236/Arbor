@@ -1,7 +1,7 @@
 package dev.jcm.arbor.theme;
 
 import dev.jcm.arbor.Arbor;
-import dev.jcm.arbor.components.display.ProgressBar;
+import dev.jcm.arbor.layout.Direction;
 import dev.jcm.arbor.utils.Color;
 import dev.jcm.arbor.utils.InteractableState;
 import net.minecraft.client.gui.Font;
@@ -43,7 +43,7 @@ public class MinecraftTheme implements Theme {
     }
 
     @Override
-    public void drawProgress(GuiGraphics g, int x, int y, int w, int h, float progress, ProgressBar.Direction direction, int color) {
+    public void drawProgress(GuiGraphics g, int x, int y, int w, int h, float progress, Direction direction, int color) {
         g.fill(x, y, x + w, y + h, 0xFF373737);
         int fw = Math.round(w * progress), fh = Math.round(h * progress);
         switch (direction) {

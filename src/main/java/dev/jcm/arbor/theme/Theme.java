@@ -1,6 +1,6 @@
 package dev.jcm.arbor.theme;
 
-import dev.jcm.arbor.components.display.ProgressBar;
+import dev.jcm.arbor.layout.Direction;
 import dev.jcm.arbor.utils.Color;
 import dev.jcm.arbor.utils.InteractableState;
 import net.minecraft.client.gui.Font;
@@ -18,7 +18,7 @@ public interface Theme {
 
     void drawScrollbar(GuiGraphics graphics, int x, int y, int width, int height, float partialTicks, int mouseX, int mouseY);
 
-    void drawProgress(GuiGraphics g, int x, int y, int w, int h, float progress, ProgressBar.Direction direction, int color);
+    void drawProgress(GuiGraphics g, int x, int y, int w, int h, float progress, Direction direction, int color);
 
     void drawSlider(double sliderValue, GuiGraphics graphics, int x, int y, int width, int height, float partialTicks, int mouseX, int mouseY, boolean isHoveredOrFocused);
 
