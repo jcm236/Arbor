@@ -72,7 +72,7 @@ public final class Button implements PrimitiveUIComponent, GuiEventListener {
     }
 
     private boolean isHovered(int pMouseX, int pMouseY) {
-        return pMouseX > x && pMouseX < x + width && pMouseY > y && pMouseY < y + height;
+        return pMouseX >= x && pMouseX < x + width && pMouseY >= y && pMouseY < y + height;
     }
 
     @Override
@@ -113,11 +113,8 @@ public final class Button implements PrimitiveUIComponent, GuiEventListener {
         }
 
         public UIComponent build(UIComponent child) {
-            Button button = new Button(onPress, child, sizeBehaviour);
-            return size == null ? button : new Sized(
-                    this.size,
-                    button
-            );
+            if (size == null) return new Button(onPress, child, sizeBehaviour);
+            return new Sized(size, new Button(onPress, child, FlexSizeBehaviour.MAX));
         }
     }
 
