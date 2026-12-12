@@ -45,9 +45,11 @@ public class TestSync extends UIMenu {
                 new Column.Builder().withSpacing(4).build(
                         new DynamicText<>(menu.<Integer>synced("time"), t -> "Server time: " + t),
                         new DynamicText<>(menu.<Integer>synced("level"), l -> "XP level: " + l),
-                        new Button.Builder().withOnPress(b -> menu.sendAction("add_level"))
+                        new Button.Builder()
+                                .withOnPress(b -> menu.sendAction("add_level"))
                                 .build(new Text.Builder("+1 level").build()),
-                        new Button.Builder().withOnPress(b -> menu.sendAction("reset_level"))
+                        new Button.Builder()
+                                .withOnPress(b -> menu.sendAction("reset_level"))
                                 .build(new Text.Builder("Reset").build())
                 ))).build();
     }
