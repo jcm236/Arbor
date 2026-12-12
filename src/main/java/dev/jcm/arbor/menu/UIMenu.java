@@ -7,6 +7,7 @@ import dev.jcm.arbor.theme.MinecraftTheme;
 import dev.jcm.arbor.theme.Theme;
 import dev.jcm.arbor.utils.SimpleVec2i;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -17,10 +18,14 @@ import net.minecraftforge.common.extensions.IForgeMenuType;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.BiConsumer;
 
 public abstract class UIMenu {
 
+    private final Map<String, BiConsumer<ArborContainerMenu, ServerPlayer>> actions = new HashMap<>();
     private boolean needsRebuild;
 
     public abstract UIComponent build(Layout layout, Theme theme, ArborContainerMenu containerMenu);
@@ -115,5 +120,21 @@ public abstract class UIMenu {
     }
 
     protected void addDataSlots(ArborContainerMenu menu) {
+    }
+
+    protected final void action(String name, BiConsumer<ArborContainerMenu, ServerPlayer> handler) {
+        actions.put(name, handler);
+    }
+
+    /**
+     * Declare synced values here. Runs on both sides, in the same order;
+     * the getters only run on the server.
+     */
+    public void setupSync(ArborContainerMenu menu) {
+    }
+
+    void runAction(String name, ArborContainerMenu menu, ServerPlayer player) {
+        BiConsumer<ArborContainerMenu, ServerPlayer> handler = actions.get(name);
+        if (handler != null) handler.accept(menu, player);
     }
 }
