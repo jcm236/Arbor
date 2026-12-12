@@ -39,6 +39,8 @@ public class ArborContainerMenu extends AbstractContainerMenu {
     private final Map<String, ReadOnlyVariable<?>> syncedByName = new HashMap<>();
     private final Player player;
 
+    private boolean needsRebuild;
+
     public ArborContainerMenu(ArborMenuHolder holder, Inventory playerInventory, int pContainerId, MenuContext context) {
         super(holder.get(), pContainerId);
         this.player = playerInventory.player;
@@ -47,6 +49,23 @@ public class ArborContainerMenu extends AbstractContainerMenu {
         this.dataSlots = new HashMap<>();
         this.menu = holder.getMenu();
         menu.setupSync(this);
+    }
+
+    /**
+     * Ask this player's screen to rebuild its UI on the next tick.
+     */
+    public void requestRebuild() {
+        needsRebuild = true;
+    }
+
+    public boolean consumeRebuild() {
+        boolean result = needsRebuild;
+        needsRebuild = false;
+        return result;
+    }
+
+    public Player getPlayer() {
+        return player;
     }
 
     public UIMenu getMenu() {
@@ -70,19 +89,13 @@ public class ArborContainerMenu extends AbstractContainerMenu {
     @Override
     public void sendAllDataToRemote() {
         super.sendAllDataToRemote();
-        if (player instanceof ServerPlayer serverPlayer) {
-            for (int i = 0; i < synced.size(); i++)
-                sendIfChanged(serverPlayer, i, true);
-        }
+        sendSynced(true);
     }
 
     @Override
     public void broadcastChanges() {
         super.broadcastChanges();
-        if (player instanceof ServerPlayer serverPlayer) {
-            for (int i = 0; i < synced.size(); i++)
-                sendIfChanged(serverPlayer, i, false);
-        }
+        sendSynced(false);
     }
 
     @Override
@@ -149,18 +162,41 @@ public class ArborContainerMenu extends AbstractContainerMenu {
         return super.moveItemStackTo(stack, startIndex, endIndex, reverseDirection);
     }
 
+    private void sendSynced(boolean force) {
+        if (!(player instanceof ServerPlayer serverPlayer) || synced.isEmpty()) return;
+        List<SyncValuePacket.Entry> entries = new ArrayList<>();
+        for (int i = 0; i < synced.size(); i++) {
+            collectChange(i, force, entries);
+        }
+        if (!entries.isEmpty()) {
+            ArborNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> serverPlayer), new SyncValuePacket(containerId, entries));
+        }
+    }
+
     @SuppressWarnings("unchecked")
-    private <T> void sendIfChanged(ServerPlayer player, int index, boolean force) {
+    private <T> void collectChange(int index, boolean force, List<SyncValuePacket.Entry> out) {
         Synced<T> s = (Synced<T>) synced.get(index);
-        T now = s.getter().get();
-        T last = (T) s.lastSent()[0];
-        if (!force && last != null && s.same().test(now, last)) return;
-        s.lastSent()[0] = s.copy().apply(now);
-        FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
-        s.writer().accept(buf, now);
-        byte[] bytes = new byte[buf.readableBytes()];
-        buf.readBytes(bytes);
-        ArborNetwork.CHANNEL.send(PacketDistributor.PLAYER.with(() -> player), new SyncValuePacket(containerId, index, bytes));
+        try {
+            T now = s.getter().get();
+            T last = (T) s.lastSent()[0];
+            if (!force && last != null && s.same().test(now, last)) return;
+
+            FriendlyByteBuf buf = new FriendlyByteBuf(Unpooled.buffer());
+            s.writer().accept(buf, now);
+            byte[] bytes = new byte[buf.readableBytes()];
+            buf.readBytes(bytes);
+
+            s.lastSent()[0] = s.copy().apply(now);
+            out.add(new SyncValuePacket.Entry(index, bytes));
+        } catch (RuntimeException e) {
+            if (s.failed()[0]) return;
+            s.failed()[0] = true;
+            Arbor.LOGGER.error("Synced value '{}' failed on the server and will not be sent", s.name(), e);
+        }
+    }
+
+    public void handleAction(String name, ServerPlayer player) {
+        menu.runAction(name, this, player);
     }
 
     public void addDataSlot(String name, Supplier<Integer> getter, Consumer<Integer> setter) {
@@ -215,8 +251,14 @@ public class ArborContainerMenu extends AbstractContainerMenu {
         return sync(name, getter, FriendlyByteBuf::writeVarInt, FriendlyByteBuf::readVarInt, Objects::equals, i -> i, 0);
     }
 
-    public <T> ReadOnlyVariable<T> sync(String name, Supplier<T> serverGetter, BiConsumer<FriendlyByteBuf, T> writer, Function<FriendlyByteBuf, T> reader, BiPredicate<T, T> same, UnaryOperator<T> copy, T initial) {
-        Synced<T> s = new Synced<>(serverGetter, writer, reader, same, copy, new Variable<>(initial), new Object[1]);
+    public <T> ReadOnlyVariable<T> sync(String name, Supplier<T> serverGetter, BiConsumer<FriendlyByteBuf, T> writer,
+                                        Function<FriendlyByteBuf, T> reader, BiPredicate<T, T> same,
+                                        UnaryOperator<T> copy, T initial) {
+        if (syncedByName.containsKey(name)) {
+            throw new IllegalStateException("Duplicate synced key '" + name + "' in " + menu.getClass().getSimpleName());
+        }
+        Synced<T> s = new Synced<>(name, serverGetter, writer, reader, same, copy,
+                new Variable<>(initial), new Object[1], new boolean[1]);
         synced.add(s);
         syncedByName.put(name, s.value());
         return s.value();
@@ -240,12 +282,20 @@ public class ArborContainerMenu extends AbstractContainerMenu {
 
     @SuppressWarnings("unchecked")
     public <T> ReadOnlyVariable<T> synced(String name) {
-        return (ReadOnlyVariable<T>) syncedByName.get(name);
+        ReadOnlyVariable<?> value = syncedByName.get(name);
+        if (value == null) {
+            throw new IllegalArgumentException("Unknown synced key '" + name + "'. Known: " + syncedByName.keySet());
+        }
+        return (ReadOnlyVariable<T>) value;
     }
 
     @SuppressWarnings("unchecked")
     public void receiveSynced(int index, FriendlyByteBuf buf) {
-        if (index >= synced.size()) return;
+        if (index < 0 || index >= synced.size()) {
+            Arbor.LOGGER.error("Synced index {} out of range (0..{}). Did setupSync run differently on each side?",
+                    index, synced.size() - 1);
+            return;
+        }
         Synced<Object> s = (Synced<Object>) synced.get(index);
         s.value().setValue(s.reader().apply(buf));
     }
@@ -264,8 +314,8 @@ public class ArborContainerMenu extends AbstractContainerMenu {
     private record IndexedDataSlot(int index, DataSlot dataSlot) {
     }
 
-    private record Synced<T>(Supplier<T> getter, BiConsumer<FriendlyByteBuf, T> writer,
+    private record Synced<T>(String name, Supplier<T> getter, BiConsumer<FriendlyByteBuf, T> writer,
                              Function<FriendlyByteBuf, T> reader, BiPredicate<T, T> same, UnaryOperator<T> copy,
-                             Variable<T> value, Object[] lastSent) {
+                             Variable<T> value, Object[] lastSent, boolean[] failed) {
     }
 }

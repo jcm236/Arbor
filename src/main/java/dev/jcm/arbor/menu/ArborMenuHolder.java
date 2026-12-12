@@ -23,7 +23,7 @@ public class ArborMenuHolder {
 
     public ArborMenuHolder(DeferredRegister<MenuType<?>> register, Supplier<UIMenu> menu, String name) {
         this.menu = Suppliers.memoize(menu::get);
-        this.inner = menu.get().registerMenuType(register, this, name);
+        this.inner = this.menu.get().registerMenuType(register, this, name);
     }
 
     public MenuType<ArborContainerMenu> get() {

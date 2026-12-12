@@ -1,5 +1,6 @@
 package dev.jcm.arbor.menu;
 
+import dev.jcm.arbor.Arbor;
 import dev.jcm.arbor.components.base.UIComponent;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.menu.handlers.ISlotHandler;
@@ -26,23 +27,12 @@ import java.util.function.BiConsumer;
 public abstract class UIMenu {
 
     private final Map<String, BiConsumer<ArborContainerMenu, ServerPlayer>> actions = new HashMap<>();
-    private boolean needsRebuild;
 
     public abstract UIComponent build(Layout layout, Theme theme, ArborContainerMenu containerMenu);
 
     public abstract Component getTitle();
 
     public void onClose() {
-    }
-
-    protected void rebuild() {
-        needsRebuild = true;
-    }
-
-    public boolean consumeRebuild() {
-        boolean result = needsRebuild;
-        needsRebuild = false;
-        return result;
     }
 
     public int getTopPos(Layout layout, int width, int height) {
@@ -135,6 +125,10 @@ public abstract class UIMenu {
 
     void runAction(String name, ArborContainerMenu menu, ServerPlayer player) {
         BiConsumer<ArborContainerMenu, ServerPlayer> handler = actions.get(name);
-        if (handler != null) handler.accept(menu, player);
+        if (handler == null) {
+            Arbor.LOGGER.warn("Unknown menu action '{}' from {}", name, player.getGameProfile().getName());
+            return;
+        }
+        handler.accept(menu, player);
     }
 }

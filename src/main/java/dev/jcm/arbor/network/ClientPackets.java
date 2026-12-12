@@ -10,7 +10,9 @@ public final class ClientPackets {
     static void sync(SyncValuePacket packet) {
         Player player = Minecraft.getInstance().player;
         if (player != null && player.containerMenu instanceof ArborContainerMenu menu && menu.containerId == packet.containerId()) {
-            menu.receiveSynced(packet.index(), new FriendlyByteBuf(Unpooled.wrappedBuffer(packet.data())));
+            for (SyncValuePacket.Entry entry : packet.entries()) {
+                menu.receiveSynced(entry.index(), new FriendlyByteBuf(Unpooled.wrappedBuffer(entry.data())));
+            }
         }
     }
 }

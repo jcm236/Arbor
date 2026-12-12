@@ -65,7 +65,9 @@ public class ArborContainerScreen extends AbstractContainerScreen<ArborContainer
 
     @Override
     public void containerTick() {
-        if (uiMenu.consumeRebuild()) init();
+        if (menu.consumeRebuild()) {
+            init();
+        }
         ui.tick();
         uiMenu.tick(menu);
     }
