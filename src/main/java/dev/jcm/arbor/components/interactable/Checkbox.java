@@ -30,7 +30,7 @@ public final class Checkbox extends BoundComponent<Boolean> {
             public void onPress() {
                 super.onPress();
                 checked.setValue(selected());
-                acceptCurrent(); // the vanilla box already shows the new state, no rebuild needed
+                acceptCurrent();
             }
         });
         Size natural = Size.staticSize(24 + Minecraft.getInstance().font.width(label), 20);

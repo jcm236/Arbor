@@ -5,6 +5,7 @@ import dev.jcm.arbor.components.utils.WidgetWrapper;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.theme.Theme;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 
@@ -38,13 +39,22 @@ public final class TextField implements UIComponent {
 
     @Override
     public UIComponent build(Layout layout, Theme theme) {
-        return new WidgetWrapper(new TextFieldWidget(message, hintText, onChange, validator, formatter, value, maxLength));
+        return new WidgetWrapper(new TextFieldWidget(
+                message,
+                hintText,
+                onChange,
+                validator,
+                formatter,
+                value,
+                maxLength
+        ));
     }
 
-    private static final class TextFieldWidget extends net.minecraft.client.gui.components.EditBox {
+    private static final class TextFieldWidget extends EditBox {
         public TextFieldWidget(Component message, Component hintText, Consumer<String> onChange, Predicate<String> validator, BiFunction<String, Integer, FormattedCharSequence> formatter, String value, int maxLength) {
-            super(Minecraft.getInstance().font, 0, 0, 0, 0, message);
+            super(Minecraft.getInstance().font, 0, 0, maxLength, 0, message);
             this.setMaxLength(maxLength);
+            this.setWidth(maxLength);
             this.setValue(value);
             if (validator != null) this.setFilter(validator);
             if (hintText != null && value.isEmpty()) this.setSuggestion(hintText.getString());
@@ -61,6 +71,13 @@ public final class TextField implements UIComponent {
                     if (hintText != null) this.setSuggestion(hintText.getString());
                 }
             });
+        }
+
+        // hacky
+        @Override
+        public void setWidth(int width) {
+            super.setWidth(width);
+            this.setCursorPosition(this.getCursorPosition());
         }
     }
 
