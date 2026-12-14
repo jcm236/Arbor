@@ -1,9 +1,10 @@
-package dev.jcm.arbor.components.utils;
+package dev.jcm.arbor.components.display;
 
 import dev.jcm.arbor.build.BuildContext;
 import dev.jcm.arbor.build.UIBuilder;
 import dev.jcm.arbor.components.base.PrimitiveUIComponent;
 import dev.jcm.arbor.components.render.Render;
+import dev.jcm.arbor.components.utils.Clip;
 import dev.jcm.arbor.layout.Axis;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.theme.Theme;

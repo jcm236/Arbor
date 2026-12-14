@@ -4,7 +4,7 @@ import dev.jcm.arbor.components.base.UIComponent;
 import dev.jcm.arbor.components.inventory.PlayerInventory;
 import dev.jcm.arbor.components.layout.Center;
 import dev.jcm.arbor.components.utils.Container;
-import dev.jcm.arbor.components.utils.Padding;
+import dev.jcm.arbor.components.layout.Padding;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.theme.Theme;
 import dev.jcm.arbor.utils.FlexSizeBehaviour;

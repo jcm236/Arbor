@@ -3,16 +3,23 @@ package dev.jcm.arbor.utils;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.function.BiPredicate;
 import java.util.function.Consumer;
 
 public class Variable<T> implements ReadOnlyVariable<T> {
 
     private final List<Consumer<? super T>> listeners = new ArrayList<>();
+    private final BiPredicate<T, T> same;
     private T value;
     private boolean changed;
 
     public Variable(T initial) {
+        this(initial, Objects::equals);
+    }
+
+    public Variable(T initial, BiPredicate<T, T> same) {
         this.value = initial;
+        this.same = same;
     }
 
     @Override
@@ -21,7 +28,7 @@ public class Variable<T> implements ReadOnlyVariable<T> {
     }
 
     public void setValue(T value) {
-        if (Objects.equals(this.value, value)) return;
+        if (same.test(this.value, value)) return;
         this.value = value;
         changed = true;
         for (Consumer<? super T> listener : List.copyOf(listeners)) {

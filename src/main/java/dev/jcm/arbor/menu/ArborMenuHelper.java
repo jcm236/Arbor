@@ -13,8 +13,7 @@ import java.util.List;
 
 public class ArborMenuHelper {
     public static void registerMenuScreen(FMLClientSetupEvent event, ArborMenuHolder holder) {
-        event.enqueueWork(() -> MenuScreens.register(holder.get(),
-                (menu, inv, title) -> holder.getMenu().createScreen(menu, inv, title)));
+        event.enqueueWork(() -> MenuScreens.register(holder.get(), holder.getMenu()::createScreen));
     }
 
     public static List<MenuSlot<?>> buildContainerOnClient(UIMenu uiMenu, Layout layout, Theme theme, ArborContainerMenu menu) {

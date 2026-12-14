@@ -6,8 +6,8 @@ import dev.jcm.arbor.components.interactable.ListView;
 import dev.jcm.arbor.components.layout.Align;
 import dev.jcm.arbor.components.layout.Center;
 import dev.jcm.arbor.components.layout.Stack;
-import dev.jcm.arbor.components.utils.Sized;
-import dev.jcm.arbor.components.utils.Text;
+import dev.jcm.arbor.components.layout.Sized;
+import dev.jcm.arbor.components.display.Text;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.layout.LayoutSetting;
 import dev.jcm.arbor.renderer.ScreenUIRenderer;
@@ -45,7 +45,10 @@ public class TestAll implements UIComponent {
                         new TestButton(new TestTransform()),
                         new TestButton(new TestWidgetWrapper()),
                         new TestButton(new TestInventoryVisual()),
-                        new TestButton(new TestDynamicNesting())
+                        new TestButton(new TestDynamicNesting()),
+                        new TestButton(new TestInputs()),
+                        new TestButton(new TestDisplayStuff()),
+                        new TestButton(new TestTabs())
                 );
     }
 

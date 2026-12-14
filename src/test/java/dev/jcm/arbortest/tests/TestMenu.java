@@ -3,7 +3,7 @@ package dev.jcm.arbortest.tests;
 import dev.jcm.arbor.components.base.UIComponent;
 import dev.jcm.arbor.components.inventory.PlayerInventory;
 import dev.jcm.arbor.components.utils.Container;
-import dev.jcm.arbor.components.utils.Padding;
+import dev.jcm.arbor.components.layout.Padding;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.menu.ArborContainerMenu;
 import dev.jcm.arbor.menu.UIMenu;

@@ -2,6 +2,7 @@ package dev.jcm.arbor.components.utils;
 
 import dev.jcm.arbor.components.base.DynamicUIComponent;
 import dev.jcm.arbor.components.base.UIComponent;
+import dev.jcm.arbor.components.display.Text;
 import dev.jcm.arbor.components.interactable.Button;
 import dev.jcm.arbor.components.layout.Center;
 import dev.jcm.arbor.components.layout.Column;

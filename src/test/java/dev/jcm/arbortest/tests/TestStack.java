@@ -5,7 +5,7 @@ import dev.jcm.arbor.components.interactable.TextField;
 import dev.jcm.arbor.components.layout.Center;
 import dev.jcm.arbor.components.layout.Stack;
 import dev.jcm.arbor.components.utils.Container;
-import dev.jcm.arbor.components.utils.Sized;
+import dev.jcm.arbor.components.layout.Sized;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.theme.Theme;
 import dev.jcm.arbor.utils.FlexSizeBehaviour;

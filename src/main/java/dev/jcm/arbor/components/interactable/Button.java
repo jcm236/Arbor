@@ -5,12 +5,17 @@ import dev.jcm.arbor.build.UIBuilder;
 import dev.jcm.arbor.components.base.PrimitiveUIComponent;
 import dev.jcm.arbor.components.base.UIComponent;
 import dev.jcm.arbor.components.layout.Center;
-import dev.jcm.arbor.components.utils.Sized;
+import dev.jcm.arbor.components.layout.Sized;
 import dev.jcm.arbor.layout.Axis;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.theme.Theme;
 import dev.jcm.arbor.utils.*;
+import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.navigation.FocusNavigationEvent;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import org.lwjgl.glfw.GLFW;
 
 import java.util.function.Consumer;
 
@@ -56,7 +61,7 @@ public final class Button implements PrimitiveUIComponent, GuiEventListener {
     private InteractableState getInteractableState(int pMouseX, int pMouseY) {
         if (onPress == null) {
             return InteractableState.DISABLED;
-        } else if (isHovered(pMouseX, pMouseY)) {
+        } else if (isHovered(pMouseX, pMouseY) || isFocused()) {
             return InteractableState.HOVERED;
         }
 
@@ -84,6 +89,22 @@ public final class Button implements PrimitiveUIComponent, GuiEventListener {
         }
 
         return false;
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scanCode, int modifiers) {
+        if (!isFocused() || onPress == null) return false;
+        if (key == GLFW.GLFW_KEY_ENTER || key == GLFW.GLFW_KEY_KP_ENTER || key == GLFW.GLFW_KEY_SPACE) {
+            onPress.accept(0);
+            ClientSoundHelper.playButtonClick();
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public @Nullable ComponentPath nextFocusPath(@NotNull FocusNavigationEvent event) {
+        return onPress != null && !isFocused() ? ComponentPath.leaf(this) : null;
     }
 
     public static final class Builder {

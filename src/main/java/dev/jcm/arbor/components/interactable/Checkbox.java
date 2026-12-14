@@ -2,7 +2,7 @@ package dev.jcm.arbor.components.interactable;
 
 import dev.jcm.arbor.components.base.BoundComponent;
 import dev.jcm.arbor.components.base.UIComponent;
-import dev.jcm.arbor.components.utils.Sized;
+import dev.jcm.arbor.components.layout.Sized;
 import dev.jcm.arbor.components.utils.WidgetWrapper;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.theme.Theme;

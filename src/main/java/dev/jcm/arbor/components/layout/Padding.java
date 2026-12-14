@@ -1,4 +1,4 @@
-package dev.jcm.arbor.components.utils;
+package dev.jcm.arbor.components.layout;
 
 import dev.jcm.arbor.build.BuildContext;
 import dev.jcm.arbor.build.UIBuilder;

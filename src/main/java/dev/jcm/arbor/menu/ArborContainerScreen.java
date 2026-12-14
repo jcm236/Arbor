@@ -1,9 +1,13 @@
 package dev.jcm.arbor.menu;
 
 import dev.jcm.arbor.build.BuiltUI;
+import dev.jcm.arbor.components.base.UIComponent;
 import dev.jcm.arbor.layout.Axis;
 import dev.jcm.arbor.layout.Layout;
+import dev.jcm.arbor.overlay.OverlayHandle;
+import dev.jcm.arbor.overlay.OverlayHost;
 import dev.jcm.arbor.theme.Theme;
+import dev.jcm.arbor.utils.SimpleVec2i;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -11,10 +15,11 @@ import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class ArborContainerScreen extends AbstractContainerScreen<ArborContainerMenu> implements MenuAccess<ArborContainerMenu> {
+public class ArborContainerScreen extends AbstractContainerScreen<ArborContainerMenu> implements MenuAccess<ArborContainerMenu>, OverlayHost {
 
     private final UIMenu uiMenu;
 
@@ -31,6 +36,9 @@ public class ArborContainerScreen extends AbstractContainerScreen<ArborContainer
     }
 
     @Override
+    public OverlayHandle openOverlay(UIComponent content, @Nullable SimpleVec2i anchor, boolean modal, boolean closeOnOutsideClick) {
+        return ui.openOverlay(content, anchor, modal, closeOnOutsideClick);
+    }    @Override
     protected void init() {
         Layout layout = new Layout(uiMenu.getSize().x(), uiMenu.getSize().y());
         leftPos = uiMenu.getLeftPos(layout, width, height);
@@ -91,4 +99,6 @@ public class ArborContainerScreen extends AbstractContainerScreen<ArborContainer
     private boolean childDrag(double mouseX, double mouseY, int button, double dragX, double dragY) {
         return this.getFocused() != null && this.isDragging() && button == 0 && this.getFocused().mouseDragged(mouseX, mouseY, button, dragX, dragY);
     }
+
+
 }

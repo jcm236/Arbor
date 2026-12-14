@@ -1,4 +1,4 @@
-package dev.jcm.arbor.components.utils;
+package dev.jcm.arbor.components.display;
 
 import dev.jcm.arbor.build.BuildContext;
 import dev.jcm.arbor.components.base.PrimitiveUIComponent;

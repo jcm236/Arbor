@@ -3,7 +3,7 @@ package dev.jcm.arbor.components.interactable;
 import dev.jcm.arbor.components.base.BoundComponent;
 import dev.jcm.arbor.components.base.UIComponent;
 import dev.jcm.arbor.components.layout.Column;
-import dev.jcm.arbor.components.utils.Text;
+import dev.jcm.arbor.components.display.Text;
 import dev.jcm.arbor.layout.Layout;
 import dev.jcm.arbor.theme.Theme;
 import dev.jcm.arbor.utils.SimpleVec2i;

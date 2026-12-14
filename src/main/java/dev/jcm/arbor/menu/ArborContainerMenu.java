@@ -251,14 +251,11 @@ public class ArborContainerMenu extends AbstractContainerMenu {
         return sync(name, getter, FriendlyByteBuf::writeVarInt, FriendlyByteBuf::readVarInt, Objects::equals, i -> i, 0);
     }
 
-    public <T> ReadOnlyVariable<T> sync(String name, Supplier<T> serverGetter, BiConsumer<FriendlyByteBuf, T> writer,
-                                        Function<FriendlyByteBuf, T> reader, BiPredicate<T, T> same,
-                                        UnaryOperator<T> copy, T initial) {
+    public <T> ReadOnlyVariable<T> sync(String name, Supplier<T> serverGetter, BiConsumer<FriendlyByteBuf, T> writer, Function<FriendlyByteBuf, T> reader, BiPredicate<T, T> same, UnaryOperator<T> copy, T initial) {
         if (syncedByName.containsKey(name)) {
             throw new IllegalStateException("Duplicate synced key '" + name + "' in " + menu.getClass().getSimpleName());
         }
-        Synced<T> s = new Synced<>(name, serverGetter, writer, reader, same, copy,
-                new Variable<>(initial), new Object[1], new boolean[1]);
+        Synced<T> s = new Synced<>(name, serverGetter, writer, reader, same, copy, new Variable<>(initial, same), new Object[1], new boolean[1]);
         synced.add(s);
         syncedByName.put(name, s.value());
         return s.value();
@@ -292,8 +289,7 @@ public class ArborContainerMenu extends AbstractContainerMenu {
     @SuppressWarnings("unchecked")
     public void receiveSynced(int index, FriendlyByteBuf buf) {
         if (index < 0 || index >= synced.size()) {
-            Arbor.LOGGER.error("Synced index {} out of range (0..{}). Did setupSync run differently on each side?",
-                    index, synced.size() - 1);
+            Arbor.LOGGER.error("Synced index {} out of range (0..{}). Did setupSync run differently on each side?", index, synced.size() - 1);
             return;
         }
         Synced<Object> s = (Synced<Object>) synced.get(index);
